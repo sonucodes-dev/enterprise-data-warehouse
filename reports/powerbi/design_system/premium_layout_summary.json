@@ -1,0 +1,91 @@
+{
+  "design_version": "2.0.0",
+  "pages_redesigned": 7,
+  "original_visuals_preserved": 73,
+  "branded_text_elements": 49,
+  "total_visuals": 122,
+  "visual_overlaps": 0,
+  "canvas_boundary_validation": "PASSED",
+  "page_order_configured": true,
+  "desktop_rendering_verified": false,
+  "backup": "D:\\Projects\\enterprise-data-warehouse\\data\\processed\\powerbi_backups\\before_layout_v2_20261210_101504",
+  "details": [
+    {
+      "page": "Executive Overview",
+      "accent": "#38BDF8",
+      "cards": 6,
+      "slicers": 0,
+      "analytical_charts_and_tables": 4,
+      "decorative_visuals": 7,
+      "total_visuals": 17,
+      "overlaps": 0,
+      "boundary_status": "PASSED"
+    },
+    {
+      "page": "Sales Intelligence",
+      "accent": "#818CF8",
+      "cards": 6,
+      "slicers": 2,
+      "analytical_charts_and_tables": 4,
+      "decorative_visuals": 7,
+      "total_visuals": 19,
+      "overlaps": 0,
+      "boundary_status": "PASSED"
+    },
+    {
+      "page": "Procurement Intelligence",
+      "accent": "#C084FC",
+      "cards": 6,
+      "slicers": 2,
+      "analytical_charts_and_tables": 4,
+      "decorative_visuals": 7,
+      "total_visuals": 19,
+      "overlaps": 0,
+      "boundary_status": "PASSED"
+    },
+    {
+      "page": "Inventory Intelligence",
+      "accent": "#2DD4BF",
+      "cards": 4,
+      "slicers": 1,
+      "analytical_charts_and_tables": 4,
+      "decorative_visuals": 7,
+      "total_visuals": 16,
+      "overlaps": 0,
+      "boundary_status": "PASSED"
+    },
+    {
+      "page": "Financial Intelligence",
+      "accent": "#FB923C",
+      "cards": 4,
+      "slicers": 2,
+      "analytical_charts_and_tables": 4,
+      "decorative_visuals": 7,
+      "total_visuals": 17,
+      "overlaps": 0,
+      "boundary_status": "PASSED"
+    },
+    {
+      "page": "Logistics Intelligence",
+      "accent": "#60A5FA",
+      "cards": 6,
+      "slicers": 2,
+      "analytical_charts_and_tables": 4,
+      "decorative_visuals": 7,
+      "total_visuals": 19,
+      "overlaps": 0,
+      "boundary_status": "PASSED"
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "accent": "#A78BFA",
+      "cards": 4,
+      "slicers": 0,
+      "analytical_charts_and_tables": 4,
+      "decorative_visuals": 7,
+      "total_visuals": 15,
+      "overlaps": 0,
+      "boundary_status": "PASSED"
+    }
+  ]
+}

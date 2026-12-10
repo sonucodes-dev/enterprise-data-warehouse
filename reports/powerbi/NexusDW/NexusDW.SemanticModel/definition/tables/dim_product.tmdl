@@ -1,0 +1,81 @@
+table dim_product
+	lineageTag: 2e6c12ad-e8af-4a47-b172-575f3e85646f
+
+	column product_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: e7f2f791-4c0d-4c16-bc03-356e4ed6937d
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column stock_code
+		dataType: string
+		lineageTag: 0bbc14db-0802-4643-a9b2-f414d03478fe
+		summarizeBy: none
+		sourceColumn: stock_code
+
+	column product_description
+		dataType: string
+		lineageTag: 4d5c5eda-2736-405f-ae30-f266a609302b
+		summarizeBy: none
+		sourceColumn: product_description
+
+	column product_type
+		dataType: string
+		lineageTag: c9093546-58b8-46f6-a100-4f63d7e43a81
+		summarizeBy: none
+		sourceColumn: product_type
+
+	column is_merchandise
+		dataType: boolean
+		lineageTag: fb564e82-654c-49c7-b1c4-b5f905dc07c3
+		summarizeBy: none
+		sourceColumn: is_merchandise
+
+	column first_seen_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0bd71035-9617-43aa-883b-9e52abeeb6bf
+		summarizeBy: none
+		sourceColumn: first_seen_date
+
+		variation Variation
+			isDefault
+			relationship: d99ab840-57dc-460e-b63a-b73c18110f6b
+			defaultHierarchy: LocalDateTable_45b47263-1843-44dc-b566-556397d5a591.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_seen_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2949384a-3f32-4c40-a1df-7c15bc1e4162
+		summarizeBy: none
+		sourceColumn: last_seen_date
+
+		variation Variation
+			isDefault
+			relationship: f5fd4c9f-a57b-4c38-ba0b-100a20be7f08
+			defaultHierarchy: LocalDateTable_950e085f-1a0e-4792-86b2-56ed4a6abe4e.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_origin
+		dataType: string
+		lineageTag: c22936e6-0ca2-4198-9c2a-30d4cb2b4c13
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_product.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"product_key", Int64.Type}, {"stock_code", type text}, {"product_description", type text}, {"product_type", type text}, {"is_merchandise", type logical}, {"first_seen_date", type date}, {"last_seen_date", type date}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

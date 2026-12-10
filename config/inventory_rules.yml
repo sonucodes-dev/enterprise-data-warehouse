@@ -1,0 +1,28 @@
+﻿inventory_rules:
+  opening_stock_per_product: 10
+  max_movement_quantity: 100
+  allow_negative_stock: false
+  enforce_warehouse_capacity: true
+
+  movement_weights:
+    RECEIPT: 35
+    SALE: 40
+    RETURN: 10
+    DAMAGE: 5
+    ADJUSTMENT: 10
+
+  unit_cost:
+    minimum: 0.50
+    maximum: 50.00
+
+  generation:
+    chronological_order: true
+    track_product_balance: true
+    track_warehouse_balance: true
+    use_fixed_product_cost: true
+
+  capacity_management:
+    target_utilization: 0.75
+    lower_utilization_threshold: 0.60
+    upper_utilization_threshold: 0.90
+    adaptive_movement_weights: true

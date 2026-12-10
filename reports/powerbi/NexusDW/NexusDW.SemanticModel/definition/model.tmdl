@@ -1,0 +1,40 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_date","dim_product","dim_customer","dim_country","dim_warehouse","dim_supplier","dim_carrier","dim_finance_account","fact_retail_sales","fact_inventory_movements","fact_shipments","fact_finance","fact_procurement","fact_opening_inventory","engineering_quality","engineering_benchmarks"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table dim_product
+ref table dim_customer
+ref table dim_country
+ref table dim_warehouse
+ref table dim_supplier
+ref table dim_carrier
+ref table dim_finance_account
+ref table fact_retail_sales
+ref table fact_inventory_movements
+ref table fact_shipments
+ref table fact_finance
+ref table fact_procurement
+ref table fact_opening_inventory
+ref table engineering_quality
+ref table engineering_benchmarks
+ref table DateTableTemplate_c238f005-6223-4ac3-a3d8-ef64c943512b
+ref table LocalDateTable_45b47263-1843-44dc-b566-556397d5a591
+ref table LocalDateTable_950e085f-1a0e-4792-86b2-56ed4a6abe4e
+ref table LocalDateTable_ec5f79eb-03e3-42d4-9fe7-153506118bfe
+ref table LocalDateTable_b976ee52-54ae-4b41-b80b-c3e6e92dd851
+ref table LocalDateTable_e4a088ec-0a1f-414f-9615-890063a177a1
+ref table LocalDateTable_c6f928b6-70d1-4838-b280-008bb2b06c4b
+ref table LocalDateTable_3969f5de-254d-46d8-9d62-2f174d4ceb12
+ref table LocalDateTable_4338ad01-05fc-4c49-8355-517042e38fbb
+

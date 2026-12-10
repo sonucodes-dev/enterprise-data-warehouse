@@ -1,0 +1,76 @@
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes flow-travel {
+  from { stroke-dashoffset: 30; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-enter {
+  animation:
+    enter-up 700ms var(--ease-reveal) both;
+}
+
+.animate-appear {
+  animation:
+    soft-appear 450ms var(--ease-standard) both;
+}
+
+.reveal[data-reveal-ready="true"] {
+  opacity: 0;
+  transform: translateY(22px);
+
+  transition:
+    opacity 750ms var(--ease-reveal),
+    transform 750ms var(--ease-reveal);
+
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.flow-path {
+  stroke-dasharray: 5 10;
+  animation: flow-travel 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .flow-path {
+    animation: none;
+  }
+}

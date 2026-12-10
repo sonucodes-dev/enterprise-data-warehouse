@@ -1,0 +1,60 @@
+table dim_supplier
+	lineageTag: af4243cc-ee72-44a3-87a1-9a610bb107d5
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: c1fd39f6-ddbf-4d6a-a577-f7462bf711eb
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+	column supplier_id
+		dataType: string
+		lineageTag: cf1db5c8-e8f1-4e90-8b73-c032bf2ab0b5
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+	column supplier_name
+		dataType: string
+		lineageTag: 52ee57bd-375e-4233-ab0e-86271bd4a4d4
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+	column country_key
+		dataType: int64
+		isHidden
+		lineageTag: 59476df4-35ad-4143-b8af-ff6ea7cab117
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column lead_time_days
+		dataType: int64
+		lineageTag: 455e0205-dc55-4d8c-8e6e-6ac3f282bb40
+		summarizeBy: none
+		sourceColumn: lead_time_days
+
+	column reliability_score
+		dataType: double
+		lineageTag: 79fc54e7-a38e-4c92-91ae-a484739a4b0e
+		summarizeBy: none
+		sourceColumn: reliability_score
+
+	column data_origin
+		dataType: string
+		lineageTag: b454b424-053f-42d4-803b-be3d7b54269e
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition dim_supplier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_supplier.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"supplier_key", Int64.Type}, {"supplier_id", type text}, {"supplier_name", type text}, {"country_key", Int64.Type}, {"lead_time_days", Int64.Type}, {"reliability_score", type number}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

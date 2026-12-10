@@ -1,0 +1,71 @@
+table dim_customer
+	lineageTag: 50dfc5c4-dc16-44a2-85ea-5659ff751a1a
+
+	column customer_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 3cea1bf3-4d07-4cee-9e10-e310c627c327
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column customer_id
+		dataType: int64
+		lineageTag: 637a4e53-9917-486c-bf60-5c550571f2ac
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_seen_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0debf322-5157-4ca5-8214-bdb33132c2f0
+		summarizeBy: none
+		sourceColumn: first_seen_date
+
+		variation Variation
+			isDefault
+			relationship: dd0b3716-6276-45f9-bbee-3b068df4c5ae
+			defaultHierarchy: LocalDateTable_ec5f79eb-03e3-42d4-9fe7-153506118bfe.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_seen_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3d7d4bc9-689c-4e06-8c59-f3f1ed0ca948
+		summarizeBy: none
+		sourceColumn: last_seen_date
+
+		variation Variation
+			isDefault
+			relationship: 717ab8e6-9195-4e93-a9e9-b38266318ddd
+			defaultHierarchy: LocalDateTable_b976ee52-54ae-4b41-b80b-c3e6e92dd851.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_unknown
+		dataType: boolean
+		lineageTag: a2fdd5aa-501a-4e8d-8b01-52e231463009
+		summarizeBy: none
+		sourceColumn: is_unknown
+
+	column data_origin
+		dataType: string
+		lineageTag: 84365965-bb83-4edd-b389-853c9b0f915a
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_customer.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"customer_key", Int64.Type}, {"customer_id", Int64.Type}, {"first_seen_date", type date}, {"last_seen_date", type date}, {"is_unknown", type logical}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

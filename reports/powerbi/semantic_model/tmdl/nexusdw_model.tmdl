@@ -1,0 +1,1357 @@
+createOrReplace
+
+	table dim_date
+		dataCategory: Time
+
+		column date_key
+			dataType: int64
+			sourceColumn: date_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column full_date
+			dataType: dateTime
+			sourceColumn: full_date
+			summarizeBy: none
+			formatString: yyyy-MM-dd
+
+		column day_of_month
+			dataType: int64
+			sourceColumn: day_of_month
+			summarizeBy: none
+
+		column day_of_week
+			dataType: int64
+			sourceColumn: day_of_week
+			summarizeBy: none
+
+		column day_name
+			dataType: string
+			sourceColumn: day_name
+			summarizeBy: none
+
+		column week_of_year
+			dataType: int64
+			sourceColumn: week_of_year
+			summarizeBy: none
+
+		column month_number
+			dataType: int64
+			sourceColumn: month_number
+			summarizeBy: none
+
+		column month_name
+			dataType: string
+			sourceColumn: month_name
+			summarizeBy: none
+
+		column quarter_number
+			dataType: int64
+			sourceColumn: quarter_number
+			summarizeBy: none
+
+		column year_number
+			dataType: int64
+			sourceColumn: year_number
+			summarizeBy: none
+
+		column year_month
+			dataType: string
+			sourceColumn: year_month
+			summarizeBy: none
+
+		column is_weekend
+			dataType: boolean
+			sourceColumn: is_weekend
+			summarizeBy: none
+
+		partition dim_date = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_date.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"date_key", Int64.Type}, {"full_date", type date}, {"day_of_month", Int64.Type}, {"day_of_week", Int64.Type}, {"day_name", type text}, {"week_of_year", Int64.Type}, {"month_number", Int64.Type}, {"month_name", type text}, {"quarter_number", Int64.Type}, {"year_number", Int64.Type}, {"year_month", type text}, {"is_weekend", type logical}}, "en-GB")
+				in
+				    Typed
+
+	table dim_product
+
+		column product_key
+			dataType: int64
+			sourceColumn: product_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column stock_code
+			dataType: string
+			sourceColumn: stock_code
+			summarizeBy: none
+
+		column product_description
+			dataType: string
+			sourceColumn: product_description
+			summarizeBy: none
+
+		column product_type
+			dataType: string
+			sourceColumn: product_type
+			summarizeBy: none
+
+		column is_merchandise
+			dataType: boolean
+			sourceColumn: is_merchandise
+			summarizeBy: none
+
+		column first_seen_date
+			dataType: dateTime
+			sourceColumn: first_seen_date
+			summarizeBy: none
+
+		column last_seen_date
+			dataType: dateTime
+			sourceColumn: last_seen_date
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		partition dim_product = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_product.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"product_key", Int64.Type}, {"stock_code", type text}, {"product_description", type text}, {"product_type", type text}, {"is_merchandise", type logical}, {"first_seen_date", type date}, {"last_seen_date", type date}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table dim_customer
+
+		column customer_key
+			dataType: int64
+			sourceColumn: customer_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column customer_id
+			dataType: int64
+			sourceColumn: customer_id
+			summarizeBy: none
+
+		column first_seen_date
+			dataType: dateTime
+			sourceColumn: first_seen_date
+			summarizeBy: none
+
+		column last_seen_date
+			dataType: dateTime
+			sourceColumn: last_seen_date
+			summarizeBy: none
+
+		column is_unknown
+			dataType: boolean
+			sourceColumn: is_unknown
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		partition dim_customer = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_customer.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"customer_key", Int64.Type}, {"customer_id", Int64.Type}, {"first_seen_date", type date}, {"last_seen_date", type date}, {"is_unknown", type logical}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table dim_country
+
+		column country_key
+			dataType: int64
+			sourceColumn: country_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column country_name
+			dataType: string
+			sourceColumn: country_name
+			summarizeBy: none
+
+		column is_uk
+			dataType: boolean
+			sourceColumn: is_uk
+			summarizeBy: none
+
+		partition dim_country = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_country.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"country_key", Int64.Type}, {"country_name", type text}, {"is_uk", type logical}}, "en-GB")
+				in
+				    Typed
+
+	table dim_warehouse
+
+		column warehouse_key
+			dataType: int64
+			sourceColumn: warehouse_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column warehouse_id
+			dataType: string
+			sourceColumn: warehouse_id
+			summarizeBy: none
+
+		column city
+			dataType: string
+			sourceColumn: city
+			summarizeBy: none
+
+		column region
+			dataType: string
+			sourceColumn: region
+			summarizeBy: none
+
+		column country_key
+			dataType: int64
+			sourceColumn: country_key
+			summarizeBy: none
+			isHidden
+
+		column capacity
+			dataType: int64
+			sourceColumn: capacity
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		partition dim_warehouse = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_warehouse.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"warehouse_key", Int64.Type}, {"warehouse_id", type text}, {"city", type text}, {"region", type text}, {"country_key", Int64.Type}, {"capacity", Int64.Type}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table dim_supplier
+
+		column supplier_key
+			dataType: int64
+			sourceColumn: supplier_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column supplier_id
+			dataType: string
+			sourceColumn: supplier_id
+			summarizeBy: none
+
+		column supplier_name
+			dataType: string
+			sourceColumn: supplier_name
+			summarizeBy: none
+
+		column country_key
+			dataType: int64
+			sourceColumn: country_key
+			summarizeBy: none
+			isHidden
+
+		column lead_time_days
+			dataType: int64
+			sourceColumn: lead_time_days
+			summarizeBy: none
+
+		column reliability_score
+			dataType: double
+			sourceColumn: reliability_score
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		partition dim_supplier = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_supplier.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"supplier_key", Int64.Type}, {"supplier_id", type text}, {"supplier_name", type text}, {"country_key", Int64.Type}, {"lead_time_days", Int64.Type}, {"reliability_score", type number}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table dim_carrier
+
+		column carrier_key
+			dataType: int64
+			sourceColumn: carrier_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column carrier_id
+			dataType: string
+			sourceColumn: carrier_id
+			summarizeBy: none
+
+		column carrier_name
+			dataType: string
+			sourceColumn: carrier_name
+			summarizeBy: none
+
+		column service_type
+			dataType: string
+			sourceColumn: service_type
+			summarizeBy: none
+
+		column transport_mode
+			dataType: string
+			sourceColumn: transport_mode
+			summarizeBy: none
+
+		column reliability_score
+			dataType: double
+			sourceColumn: reliability_score
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		partition dim_carrier = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_carrier.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"carrier_key", Int64.Type}, {"carrier_id", type text}, {"carrier_name", type text}, {"service_type", type text}, {"transport_mode", type text}, {"reliability_score", type number}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table dim_finance_account
+
+		column finance_account_key
+			dataType: int64
+			sourceColumn: finance_account_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column account_code
+			dataType: string
+			sourceColumn: account_code
+			summarizeBy: none
+
+		column transaction_type
+			dataType: string
+			sourceColumn: transaction_type
+			summarizeBy: none
+
+		column department
+			dataType: string
+			sourceColumn: department
+			summarizeBy: none
+
+		column account_type
+			dataType: string
+			sourceColumn: account_type
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		partition dim_finance_account = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_finance_account.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"finance_account_key", Int64.Type}, {"account_code", type text}, {"transaction_type", type text}, {"department", type text}, {"account_type", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table fact_retail_sales
+
+		column sales_key
+			dataType: int64
+			sourceColumn: sales_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column source_raw_id
+			dataType: int64
+			sourceColumn: source_raw_id
+			summarizeBy: none
+			isHidden
+
+		column date_key
+			dataType: int64
+			sourceColumn: date_key
+			summarizeBy: none
+			isHidden
+
+		column product_key
+			dataType: int64
+			sourceColumn: product_key
+			summarizeBy: none
+			isHidden
+
+		column customer_key
+			dataType: int64
+			sourceColumn: customer_key
+			summarizeBy: none
+			isHidden
+
+		column country_key
+			dataType: int64
+			sourceColumn: country_key
+			summarizeBy: none
+			isHidden
+
+		column invoice_no
+			dataType: string
+			sourceColumn: invoice_no
+			summarizeBy: none
+
+		column invoice_timestamp
+			dataType: dateTime
+			sourceColumn: invoice_timestamp
+			summarizeBy: none
+
+		column quantity
+			dataType: int64
+			sourceColumn: quantity
+			summarizeBy: none
+
+		column unit_price
+			dataType: double
+			sourceColumn: unit_price
+			summarizeBy: none
+
+		column line_amount
+			dataType: double
+			sourceColumn: line_amount
+			summarizeBy: none
+
+		column transaction_type
+			dataType: string
+			sourceColumn: transaction_type
+			summarizeBy: none
+
+		column product_type
+			dataType: string
+			sourceColumn: product_type
+			summarizeBy: none
+
+		column is_cancellation
+			dataType: boolean
+			sourceColumn: is_cancellation
+			summarizeBy: none
+
+		column is_customer_missing
+			dataType: boolean
+			sourceColumn: is_customer_missing
+			summarizeBy: none
+
+		column is_description_missing
+			dataType: boolean
+			sourceColumn: is_description_missing
+			summarizeBy: none
+
+		column currency
+			dataType: string
+			sourceColumn: currency
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		measure 'Gross Sales' = CALCULATE(SUM(fact_retail_sales[line_amount]), fact_retail_sales[transaction_type] = "SALE")
+			formatString: £#,##0.00
+
+		measure 'Merchandise Cancellations' = CALCULATE(SUM(fact_retail_sales[line_amount]), fact_retail_sales[transaction_type] = "CANCELLATION", fact_retail_sales[product_type] = "MERCHANDISE")
+			formatString: £#,##0.00
+
+		measure 'Net Merchandise Sales' = [Gross Sales] + [Merchandise Cancellations]
+			formatString: £#,##0.00
+
+		measure 'Net Transaction Value' = SUM(fact_retail_sales[line_amount])
+			formatString: £#,##0.00
+
+		measure 'Sales Orders' = CALCULATE(DISTINCTCOUNT(fact_retail_sales[invoice_no]), fact_retail_sales[transaction_type] = "SALE")
+			formatString: #,##0
+
+		measure 'Known Customers' = CALCULATE(DISTINCTCOUNT(fact_retail_sales[customer_key]), fact_retail_sales[customer_key] <> 0, fact_retail_sales[transaction_type] = "SALE")
+			formatString: #,##0
+
+		measure 'Units Sold' = CALCULATE(SUM(fact_retail_sales[quantity]), fact_retail_sales[transaction_type] = "SALE")
+			formatString: #,##0
+
+		measure 'Average Order Value' = DIVIDE([Gross Sales], [Sales Orders])
+			formatString: £#,##0.00
+
+		measure 'Cancellation Value Rate' = DIVIDE(ABS([Merchandise Cancellations]), [Gross Sales])
+			formatString: 0.00%
+
+		measure 'Previous Month Sales' = CALCULATE([Gross Sales], DATEADD(dim_date[full_date], -1, MONTH))
+			formatString: £#,##0.00
+
+		measure 'Monthly Sales Growth' = DIVIDE([Gross Sales] - [Previous Month Sales], [Previous Month Sales])
+			formatString: 0.00%
+
+		partition fact_retail_sales = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_retail_sales.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"sales_key", Int64.Type}, {"source_raw_id", Int64.Type}, {"date_key", Int64.Type}, {"product_key", Int64.Type}, {"customer_key", Int64.Type}, {"country_key", Int64.Type}, {"invoice_no", type text}, {"invoice_timestamp", type datetime}, {"quantity", Int64.Type}, {"unit_price", type number}, {"line_amount", type number}, {"transaction_type", type text}, {"product_type", type text}, {"is_cancellation", type logical}, {"is_customer_missing", type logical}, {"is_description_missing", type logical}, {"currency", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table fact_inventory_movements
+
+		column inventory_key
+			dataType: int64
+			sourceColumn: inventory_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column source_raw_id
+			dataType: int64
+			sourceColumn: source_raw_id
+			summarizeBy: none
+			isHidden
+
+		column movement_id
+			dataType: string
+			sourceColumn: movement_id
+			summarizeBy: none
+
+		column date_key
+			dataType: int64
+			sourceColumn: date_key
+			summarizeBy: none
+			isHidden
+
+		column product_key
+			dataType: int64
+			sourceColumn: product_key
+			summarizeBy: none
+			isHidden
+
+		column warehouse_key
+			dataType: int64
+			sourceColumn: warehouse_key
+			summarizeBy: none
+			isHidden
+
+		column movement_type
+			dataType: string
+			sourceColumn: movement_type
+			summarizeBy: none
+
+		column quantity_change
+			dataType: int64
+			sourceColumn: quantity_change
+			summarizeBy: none
+
+		column unit_cost
+			dataType: double
+			sourceColumn: unit_cost
+			summarizeBy: none
+
+		column movement_value
+			dataType: double
+			sourceColumn: movement_value
+			summarizeBy: none
+
+		column currency
+			dataType: string
+			sourceColumn: currency
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		measure 'Opening Units' = SUM(fact_opening_inventory[opening_quantity])
+			formatString: #,##0
+
+		measure 'Inventory Net Movement' = SUM(fact_inventory_movements[quantity_change])
+			formatString: #,##0
+
+		measure 'Closing Units Full Period' = CALCULATE([Opening Units] + [Inventory Net Movement], REMOVEFILTERS(dim_date))
+			formatString: #,##0
+
+		measure 'Warehouse Capacity' = SUM(dim_warehouse[capacity])
+			formatString: #,##0
+
+		measure 'Capacity Utilization' = DIVIDE([Closing Units Full Period], [Warehouse Capacity])
+			formatString: 0.00%
+
+		measure 'Inventory Movements' = COUNTROWS(fact_inventory_movements)
+			formatString: #,##0
+
+		measure 'Inventory Damage Value' = CALCULATE(SUMX(fact_inventory_movements, ABS(fact_inventory_movements[quantity_change]) * fact_inventory_movements[unit_cost]), fact_inventory_movements[movement_type] = "DAMAGE")
+			formatString: £#,##0.00
+
+		partition fact_inventory_movements = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_inventory_movements.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"inventory_key", Int64.Type}, {"source_raw_id", Int64.Type}, {"movement_id", type text}, {"date_key", Int64.Type}, {"product_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"movement_type", type text}, {"quantity_change", Int64.Type}, {"unit_cost", type number}, {"movement_value", type number}, {"currency", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table fact_shipments
+
+		column shipment_key
+			dataType: int64
+			sourceColumn: shipment_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column source_raw_id
+			dataType: int64
+			sourceColumn: source_raw_id
+			summarizeBy: none
+			isHidden
+
+		column shipment_id
+			dataType: string
+			sourceColumn: shipment_id
+			summarizeBy: none
+
+		column invoice_no
+			dataType: string
+			sourceColumn: invoice_no
+			summarizeBy: none
+
+		column created_date_key
+			dataType: int64
+			sourceColumn: created_date_key
+			summarizeBy: none
+			isHidden
+
+		column delivered_date_key
+			dataType: int64
+			sourceColumn: delivered_date_key
+			summarizeBy: none
+			isHidden
+
+		column customer_key
+			dataType: int64
+			sourceColumn: customer_key
+			summarizeBy: none
+			isHidden
+
+		column warehouse_key
+			dataType: int64
+			sourceColumn: warehouse_key
+			summarizeBy: none
+			isHidden
+
+		column carrier_key
+			dataType: int64
+			sourceColumn: carrier_key
+			summarizeBy: none
+			isHidden
+
+		column country_key
+			dataType: int64
+			sourceColumn: country_key
+			summarizeBy: none
+			isHidden
+
+		column created_at
+			dataType: dateTime
+			sourceColumn: created_at
+			summarizeBy: none
+
+		column delivered_at
+			dataType: dateTime
+			sourceColumn: delivered_at
+			summarizeBy: none
+
+		column promised_delivery_at
+			dataType: dateTime
+			sourceColumn: promised_delivery_at
+			summarizeBy: none
+
+		column total_units
+			dataType: int64
+			sourceColumn: total_units
+			summarizeBy: none
+
+		column package_count
+			dataType: int64
+			sourceColumn: package_count
+			summarizeBy: none
+
+		column total_weight_kg
+			dataType: double
+			sourceColumn: total_weight_kg
+			summarizeBy: none
+
+		column shipping_cost_gbp
+			dataType: double
+			sourceColumn: shipping_cost_gbp
+			summarizeBy: none
+
+		column delivery_duration_hours
+			dataType: double
+			sourceColumn: delivery_duration_hours
+			summarizeBy: none
+
+		column delay_hours
+			dataType: double
+			sourceColumn: delay_hours
+			summarizeBy: none
+
+		column is_on_time
+			dataType: boolean
+			sourceColumn: is_on_time
+			summarizeBy: none
+
+		column sla_status
+			dataType: string
+			sourceColumn: sla_status
+			summarizeBy: none
+
+		column currency
+			dataType: string
+			sourceColumn: currency
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		measure 'Completed Shipments' = COUNTROWS(fact_shipments)
+			formatString: #,##0
+
+		measure 'On Time Shipments' = CALCULATE([Completed Shipments], fact_shipments[is_on_time] = TRUE())
+			formatString: #,##0
+
+		measure 'Late Shipments' = [Completed Shipments] - [On Time Shipments]
+			formatString: #,##0
+
+		measure 'On Time Delivery Rate' = DIVIDE([On Time Shipments], [Completed Shipments])
+			formatString: 0.00%
+
+		measure 'Total Shipping Cost' = SUM(fact_shipments[shipping_cost_gbp])
+			formatString: £#,##0.00
+
+		measure 'Average Shipping Cost' = DIVIDE([Total Shipping Cost], [Completed Shipments])
+			formatString: £#,##0.00
+
+		measure 'Average Delivery Hours' = AVERAGE(fact_shipments[delivery_duration_hours])
+			formatString: #,##0.00
+
+		measure 'Shipped Units' = SUM(fact_shipments[total_units])
+			formatString: #,##0
+
+		partition fact_shipments = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_shipments.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"shipment_key", Int64.Type}, {"source_raw_id", Int64.Type}, {"shipment_id", type text}, {"invoice_no", type text}, {"created_date_key", Int64.Type}, {"delivered_date_key", Int64.Type}, {"customer_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"carrier_key", Int64.Type}, {"country_key", Int64.Type}, {"created_at", type datetime}, {"delivered_at", type datetime}, {"promised_delivery_at", type datetime}, {"total_units", Int64.Type}, {"package_count", Int64.Type}, {"total_weight_kg", type number}, {"shipping_cost_gbp", type number}, {"delivery_duration_hours", type number}, {"delay_hours", type number}, {"is_on_time", type logical}, {"sla_status", type text}, {"currency", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table fact_finance
+
+		column finance_key
+			dataType: int64
+			sourceColumn: finance_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column source_raw_id
+			dataType: int64
+			sourceColumn: source_raw_id
+			summarizeBy: none
+			isHidden
+
+		column transaction_id
+			dataType: string
+			sourceColumn: transaction_id
+			summarizeBy: none
+
+		column date_key
+			dataType: int64
+			sourceColumn: date_key
+			summarizeBy: none
+			isHidden
+
+		column finance_account_key
+			dataType: int64
+			sourceColumn: finance_account_key
+			summarizeBy: none
+			isHidden
+
+		column warehouse_key
+			dataType: int64
+			sourceColumn: warehouse_key
+			summarizeBy: none
+			isHidden
+
+		column reference_type
+			dataType: string
+			sourceColumn: reference_type
+			summarizeBy: none
+
+		column reference_id
+			dataType: string
+			sourceColumn: reference_id
+			summarizeBy: none
+
+		column amount
+			dataType: double
+			sourceColumn: amount
+			summarizeBy: none
+
+		column signed_amount
+			dataType: double
+			sourceColumn: signed_amount
+			summarizeBy: none
+
+		column currency
+			dataType: string
+			sourceColumn: currency
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		measure 'Simulated Expenses' = CALCULATE(SUM(fact_finance[amount]), dim_finance_account[account_type] = "EXPENSE")
+			formatString: £#,##0.00
+
+		measure 'Simulated Other Income' = CALCULATE(SUM(fact_finance[amount]), dim_finance_account[account_type] = "INCOME")
+			formatString: £#,##0.00
+
+		measure 'Net Ledger Amount' = SUM(fact_finance[signed_amount])
+			formatString: £#,##0.00
+
+		measure 'Financial Transactions' = COUNTROWS(fact_finance)
+			formatString: #,##0
+
+		measure 'Average Expense' = CALCULATE(AVERAGE(fact_finance[amount]), dim_finance_account[account_type] = "EXPENSE")
+			formatString: £#,##0.00
+
+		partition fact_finance = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_finance.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"finance_key", Int64.Type}, {"source_raw_id", Int64.Type}, {"transaction_id", type text}, {"date_key", Int64.Type}, {"finance_account_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"reference_type", type text}, {"reference_id", type text}, {"amount", type number}, {"signed_amount", type number}, {"currency", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table fact_procurement
+
+		column procurement_key
+			dataType: int64
+			sourceColumn: procurement_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column source_raw_id
+			dataType: int64
+			sourceColumn: source_raw_id
+			summarizeBy: none
+			isHidden
+
+		column purchase_order_id
+			dataType: string
+			sourceColumn: purchase_order_id
+			summarizeBy: none
+
+		column order_date_key
+			dataType: int64
+			sourceColumn: order_date_key
+			summarizeBy: none
+			isHidden
+
+		column expected_date_key
+			dataType: int64
+			sourceColumn: expected_date_key
+			summarizeBy: none
+			isHidden
+
+		column actual_date_key
+			dataType: int64
+			sourceColumn: actual_date_key
+			summarizeBy: none
+			isHidden
+
+		column product_key
+			dataType: int64
+			sourceColumn: product_key
+			summarizeBy: none
+			isHidden
+
+		column supplier_key
+			dataType: int64
+			sourceColumn: supplier_key
+			summarizeBy: none
+			isHidden
+
+		column warehouse_key
+			dataType: int64
+			sourceColumn: warehouse_key
+			summarizeBy: none
+			isHidden
+
+		column original_stock_code
+			dataType: string
+			sourceColumn: original_stock_code
+			summarizeBy: none
+
+		column supplier_rank
+			dataType: int64
+			sourceColumn: supplier_rank
+			summarizeBy: none
+
+		column order_status
+			dataType: string
+			sourceColumn: order_status
+			summarizeBy: none
+
+		column ordered_quantity
+			dataType: int64
+			sourceColumn: ordered_quantity
+			summarizeBy: none
+
+		column received_quantity
+			dataType: int64
+			sourceColumn: received_quantity
+			summarizeBy: none
+
+		column accepted_quantity
+			dataType: int64
+			sourceColumn: accepted_quantity
+			summarizeBy: none
+
+		column rejected_quantity
+			dataType: int64
+			sourceColumn: rejected_quantity
+			summarizeBy: none
+
+		column outstanding_quantity
+			dataType: int64
+			sourceColumn: outstanding_quantity
+			summarizeBy: none
+
+		column unit_cost
+			dataType: double
+			sourceColumn: unit_cost
+			summarizeBy: none
+
+		column ordered_value
+			dataType: double
+			sourceColumn: ordered_value
+			summarizeBy: none
+
+		column received_value
+			dataType: double
+			sourceColumn: received_value
+			summarizeBy: none
+
+		column accepted_value
+			dataType: double
+			sourceColumn: accepted_value
+			summarizeBy: none
+
+		column rejected_value
+			dataType: double
+			sourceColumn: rejected_value
+			summarizeBy: none
+
+		column outstanding_value
+			dataType: double
+			sourceColumn: outstanding_value
+			summarizeBy: none
+
+		column expected_lead_time_days
+			dataType: int64
+			sourceColumn: expected_lead_time_days
+			summarizeBy: none
+
+		column actual_lead_time_days
+			dataType: int64
+			sourceColumn: actual_lead_time_days
+			summarizeBy: none
+
+		column delay_days
+			dataType: int64
+			sourceColumn: delay_days
+			summarizeBy: none
+
+		column is_on_time
+			dataType: boolean
+			sourceColumn: is_on_time
+			summarizeBy: none
+
+		column rejection_rate
+			dataType: double
+			sourceColumn: rejection_rate
+			summarizeBy: none
+
+		column fulfillment_rate
+			dataType: double
+			sourceColumn: fulfillment_rate
+			summarizeBy: none
+
+		column payment_terms_days
+			dataType: int64
+			sourceColumn: payment_terms_days
+			summarizeBy: none
+
+		column currency
+			dataType: string
+			sourceColumn: currency
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		measure 'Purchase Orders' = COUNTROWS(fact_procurement)
+			formatString: #,##0
+
+		measure 'Ordered Value' = SUM(fact_procurement[ordered_value])
+			formatString: £#,##0.00
+
+		measure 'Accepted Value' = SUM(fact_procurement[accepted_value])
+			formatString: £#,##0.00
+
+		measure 'Outstanding Value' = SUM(fact_procurement[outstanding_value])
+			formatString: £#,##0.00
+
+		measure 'Ordered Quantity' = SUM(fact_procurement[ordered_quantity])
+			formatString: #,##0
+
+		measure 'Active Ordered Quantity' = CALCULATE([Ordered Quantity], fact_procurement[order_status] <> "CANCELLED")
+			formatString: #,##0
+
+		measure 'Received Quantity' = SUM(fact_procurement[received_quantity])
+			formatString: #,##0
+
+		measure 'Fulfillment Rate' = DIVIDE([Received Quantity], [Active Ordered Quantity])
+			formatString: 0.00%
+
+		measure 'Supplier Rejection Rate' = DIVIDE(SUM(fact_procurement[rejected_quantity]), [Received Quantity])
+			formatString: 0.00%
+
+		partition fact_procurement = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_procurement.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"procurement_key", Int64.Type}, {"source_raw_id", Int64.Type}, {"purchase_order_id", type text}, {"order_date_key", Int64.Type}, {"expected_date_key", Int64.Type}, {"actual_date_key", Int64.Type}, {"product_key", Int64.Type}, {"supplier_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"original_stock_code", type text}, {"supplier_rank", Int64.Type}, {"order_status", type text}, {"ordered_quantity", Int64.Type}, {"received_quantity", Int64.Type}, {"accepted_quantity", Int64.Type}, {"rejected_quantity", Int64.Type}, {"outstanding_quantity", Int64.Type}, {"unit_cost", type number}, {"ordered_value", type number}, {"received_value", type number}, {"accepted_value", type number}, {"rejected_value", type number}, {"outstanding_value", type number}, {"expected_lead_time_days", Int64.Type}, {"actual_lead_time_days", Int64.Type}, {"delay_days", Int64.Type}, {"is_on_time", type logical}, {"rejection_rate", type number}, {"fulfillment_rate", type number}, {"payment_terms_days", Int64.Type}, {"currency", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	table fact_opening_inventory
+
+		column opening_inventory_key
+			dataType: int64
+			sourceColumn: opening_inventory_key
+			summarizeBy: none
+			isKey
+			isHidden
+
+		column date_key
+			dataType: int64
+			sourceColumn: date_key
+			summarizeBy: none
+			isHidden
+
+		column product_key
+			dataType: int64
+			sourceColumn: product_key
+			summarizeBy: none
+			isHidden
+
+		column warehouse_key
+			dataType: int64
+			sourceColumn: warehouse_key
+			summarizeBy: none
+			isHidden
+
+		column opening_quantity
+			dataType: int64
+			sourceColumn: opening_quantity
+			summarizeBy: none
+
+		column source_record_count
+			dataType: int64
+			sourceColumn: source_record_count
+			summarizeBy: none
+
+		column data_origin
+			dataType: string
+			sourceColumn: data_origin
+			summarizeBy: none
+
+		partition fact_opening_inventory = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_opening_inventory.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"opening_inventory_key", Int64.Type}, {"date_key", Int64.Type}, {"product_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"opening_quantity", Int64.Type}, {"source_record_count", Int64.Type}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+
+	relationship f515dfbf-cbdd-5fbe-a2b8-90790512a7c2
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_retail_sales.date_key
+		toColumn: dim_date.date_key
+
+	relationship e36b28dd-04e0-58bc-ac24-3655fba1117f
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_retail_sales.product_key
+		toColumn: dim_product.product_key
+
+	relationship a15344a4-73c2-5460-8eb0-097570a2f7fc
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_retail_sales.customer_key
+		toColumn: dim_customer.customer_key
+
+	relationship ecf9b43a-0615-5533-b0d3-2b2d6e69dc08
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_retail_sales.country_key
+		toColumn: dim_country.country_key
+
+	relationship 306e7898-d04c-57a8-b43f-b6b116555725
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_inventory_movements.date_key
+		toColumn: dim_date.date_key
+
+	relationship 98779994-cbab-570e-b91c-1fc53bad6891
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_inventory_movements.product_key
+		toColumn: dim_product.product_key
+
+	relationship f7ac59ce-8101-527c-a09c-81b1b031ff2a
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_inventory_movements.warehouse_key
+		toColumn: dim_warehouse.warehouse_key
+
+	relationship 9302c542-ddf0-5cd9-8ba8-f5c146902406
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_shipments.delivered_date_key
+		toColumn: dim_date.date_key
+
+	relationship c82aebb9-3642-519b-a87e-98a8b2062c8c
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_shipments.customer_key
+		toColumn: dim_customer.customer_key
+
+	relationship 05698417-0dee-5981-a3be-b939e1987ef1
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_shipments.warehouse_key
+		toColumn: dim_warehouse.warehouse_key
+
+	relationship 80c9faa4-6fe2-5a7d-ad62-8ef0ea85d666
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_shipments.carrier_key
+		toColumn: dim_carrier.carrier_key
+
+	relationship 9d8984a1-f3f1-5191-92e5-885856496b3a
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_shipments.country_key
+		toColumn: dim_country.country_key
+
+	relationship c3e5121b-7066-5eda-9b51-316ca972e8e5
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_finance.date_key
+		toColumn: dim_date.date_key
+
+	relationship 9893a010-c5e2-59dc-9630-3201fc17ae45
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_finance.finance_account_key
+		toColumn: dim_finance_account.finance_account_key
+
+	relationship 880594cc-162c-5b97-a3af-408b1080ee84
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_finance.warehouse_key
+		toColumn: dim_warehouse.warehouse_key
+
+	relationship 0e5a5a6a-a981-5fb3-bf05-9af968f4755a
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_procurement.order_date_key
+		toColumn: dim_date.date_key
+
+	relationship cc217604-0b3d-5148-80f8-5354593960f9
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_procurement.product_key
+		toColumn: dim_product.product_key
+
+	relationship fe851f83-6a95-55a7-ab51-92488b0b06e4
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_procurement.supplier_key
+		toColumn: dim_supplier.supplier_key
+
+	relationship ce177946-2934-5ec3-ae99-cbb0b94a8673
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_procurement.warehouse_key
+		toColumn: dim_warehouse.warehouse_key
+
+	relationship cd2b585b-b550-527f-b4b3-cadd63f4d115
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_opening_inventory.date_key
+		toColumn: dim_date.date_key
+
+	relationship d7522e00-dfaf-5072-9fb1-e576ad1253c1
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_opening_inventory.product_key
+		toColumn: dim_product.product_key
+
+	relationship 634def98-e1e0-525c-82ba-8f7562328855
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_opening_inventory.warehouse_key
+		toColumn: dim_warehouse.warehouse_key
+
+	relationship f4730f16-c319-57ef-835f-417294013fb2
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_shipments.created_date_key
+		toColumn: dim_date.date_key
+		isActive: false
+
+	relationship fc5db65a-bb31-503c-b3db-152dc2f26e17
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_procurement.expected_date_key
+		toColumn: dim_date.date_key
+		isActive: false
+
+	relationship 2e8d5629-c7a9-5fde-8399-07ee11c2cd2b
+		fromCardinality: many
+		toCardinality: one
+		crossFilteringBehavior: oneDirection
+		fromColumn: fact_procurement.actual_date_key
+		toColumn: dim_date.date_key
+		isActive: false

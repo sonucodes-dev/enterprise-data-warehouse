@@ -1,0 +1,194 @@
+version: 2
+models:
+- name: stg_dim_date
+  description: Calendar and reporting date dimension
+  columns:
+  - name: date_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+- name: stg_dim_product
+  description: Canonical historical retail product dimension
+  columns:
+  - name: product_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+- name: stg_dim_customer
+  description: Historical customer dimension including unknown member
+  columns:
+  - name: customer_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+- name: stg_dim_country
+  description: Conformed geographic dimension
+  columns:
+  - name: country_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+- name: stg_dim_warehouse
+  description: Simulated warehouse master dimension
+  columns:
+  - name: warehouse_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+- name: stg_dim_supplier
+  description: Simulated supplier master dimension
+  columns:
+  - name: supplier_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+- name: stg_dim_carrier
+  description: Simulated logistics carrier dimension
+  columns:
+  - name: carrier_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+- name: stg_dim_finance_account
+  description: Simulated financial account classification
+  columns:
+  - name: finance_account_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+- name: stg_fact_retail_sales
+  description: Historical invoice-line fact including adjustments
+  columns:
+  - name: sales_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    description: Historical or simulated data classification
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - real
+- name: stg_fact_inventory_movements
+  description: Simulated inventory movement fact
+  columns:
+  - name: inventory_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    description: Historical or simulated data classification
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: stg_fact_shipment_events
+  description: Simulated shipment lifecycle event fact
+  columns:
+  - name: shipment_event_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    description: Historical or simulated data classification
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: stg_fact_shipments
+  description: One row per completed simulated shipment
+  columns:
+  - name: shipment_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    description: Historical or simulated data classification
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: stg_fact_finance
+  description: Simulated financial transactions; not a complete ledger
+  columns:
+  - name: finance_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    description: Historical or simulated data classification
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: stg_fact_procurement
+  description: Simulated purchase order fact
+  columns:
+  - name: procurement_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    description: Historical or simulated data classification
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: stg_fact_opening_inventory
+  description: Normalized opening inventory snapshot
+  columns:
+  - name: opening_inventory_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    description: Historical or simulated data classification
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: stg_bridge_product_supplier
+  description: Simulated product-supplier relationships
+  columns:
+  - name: bridge_key
+    description: Unique dimensional warehouse key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    description: Historical or simulated data classification
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic

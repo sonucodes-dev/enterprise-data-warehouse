@@ -1,0 +1,22 @@
+{
+  "project": "NexusDW",
+  "design_version": "2.0.0",
+  "validated_at_utc": "2026-12-10T04:54:25.348794+00:00",
+  "status": "DESKTOP_TEST_ALLOWED_WITH_SCHEMA_LIMITATIONS",
+  "business_tables": 16,
+  "automatic_date_tables": 9,
+  "total_model_tables": 25,
+  "analytical_bindings_preserved": 73,
+  "total_visuals": 122,
+  "schema_files_passed": 133,
+  "schema_files_failed": 0,
+  "schema_files_unavailable": [
+    "NexusDW.Report/definition/pages/c31b4dbcfc59e52c4f1d/visuals/dd72e7a767d1b7eac398/visual.json",
+    "NexusDW.Report/definition/report.json"
+  ],
+  "schema_validation_complete": false,
+  "blocking_errors": [],
+  "desktop_test_allowed": true,
+  "desktop_rendering_verified": false,
+  "slicer_interactions_verified": false
+}

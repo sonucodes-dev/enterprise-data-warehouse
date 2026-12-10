@@ -1,0 +1,17 @@
+source_id: online_retail_ii
+source_name: Online Retail II
+publisher: UCI Machine Learning Repository
+source_url: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+license: CC-BY-4.0
+file_path: data/raw/real/online_retail_II.xlsx
+file_size_bytes: 45622278
+sha256: bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980
+expected_records: 1067371
+data_origin: real
+currency: GBP
+date_start: "2009-12-01"
+date_end: "2011-12-09"
+worksheets:
+  - Year 2009-2010
+  - Year 2010-2011
+target_table: bronze.raw_retail_transactions

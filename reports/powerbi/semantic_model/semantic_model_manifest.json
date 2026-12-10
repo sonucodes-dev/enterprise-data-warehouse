@@ -1,0 +1,520 @@
+{
+  "project": "NexusDW",
+  "model_type": "Fact constellation",
+  "storage_mode": "Import",
+  "dimension_count": 8,
+  "fact_count": 6,
+  "measure_count": 40,
+  "relationship_count": 25,
+  "currency": "GBP",
+  "tables": [
+    {
+      "table": "dim_date",
+      "primary_key": "date_key",
+      "records": 1461,
+      "columns": [
+        "date_key",
+        "full_date",
+        "day_of_month",
+        "day_of_week",
+        "day_name",
+        "week_of_year",
+        "month_number",
+        "month_name",
+        "quarter_number",
+        "year_number",
+        "year_month",
+        "is_weekend"
+      ],
+      "size_bytes": 97720
+    },
+    {
+      "table": "dim_product",
+      "primary_key": "product_key",
+      "records": 5305,
+      "columns": [
+        "product_key",
+        "stock_code",
+        "product_description",
+        "product_type",
+        "is_merchandise",
+        "first_seen_date",
+        "last_seen_date",
+        "data_origin"
+      ],
+      "size_bytes": 440659
+    },
+    {
+      "table": "dim_customer",
+      "primary_key": "customer_key",
+      "records": 5943,
+      "columns": [
+        "customer_key",
+        "customer_id",
+        "first_seen_date",
+        "last_seen_date",
+        "is_unknown",
+        "data_origin"
+      ],
+      "size_bytes": 266383
+    },
+    {
+      "table": "dim_country",
+      "primary_key": "country_key",
+      "records": 46,
+      "columns": [
+        "country_key",
+        "country_name",
+        "is_uk"
+      ],
+      "size_bytes": 896
+    },
+    {
+      "table": "dim_warehouse",
+      "primary_key": "warehouse_key",
+      "records": 6,
+      "columns": [
+        "warehouse_key",
+        "warehouse_id",
+        "city",
+        "region",
+        "country_key",
+        "capacity",
+        "data_origin"
+      ],
+      "size_bytes": 356
+    },
+    {
+      "table": "dim_supplier",
+      "primary_key": "supplier_key",
+      "records": 100,
+      "columns": [
+        "supplier_key",
+        "supplier_id",
+        "supplier_name",
+        "country_key",
+        "lead_time_days",
+        "reliability_score",
+        "data_origin"
+      ],
+      "size_bytes": 5186
+    },
+    {
+      "table": "dim_carrier",
+      "primary_key": "carrier_key",
+      "records": 10,
+      "columns": [
+        "carrier_key",
+        "carrier_id",
+        "carrier_name",
+        "service_type",
+        "transport_mode",
+        "reliability_score",
+        "data_origin"
+      ],
+      "size_bytes": 742
+    },
+    {
+      "table": "dim_finance_account",
+      "primary_key": "finance_account_key",
+      "records": 7,
+      "columns": [
+        "finance_account_key",
+        "account_code",
+        "transaction_type",
+        "department",
+        "account_type",
+        "data_origin"
+      ],
+      "size_bytes": 459
+    },
+    {
+      "table": "fact_retail_sales",
+      "primary_key": "sales_key",
+      "records": 1067371,
+      "columns": [
+        "sales_key",
+        "source_raw_id",
+        "date_key",
+        "product_key",
+        "customer_key",
+        "country_key",
+        "invoice_no",
+        "invoice_timestamp",
+        "quantity",
+        "unit_price",
+        "line_amount",
+        "transaction_type",
+        "product_type",
+        "is_cancellation",
+        "is_customer_missing",
+        "is_description_missing",
+        "currency",
+        "data_origin"
+      ],
+      "size_bytes": 127648188
+    },
+    {
+      "table": "fact_inventory_movements",
+      "primary_key": "inventory_key",
+      "records": 200000,
+      "columns": [
+        "inventory_key",
+        "source_raw_id",
+        "movement_id",
+        "date_key",
+        "product_key",
+        "warehouse_key",
+        "movement_type",
+        "quantity_change",
+        "unit_cost",
+        "movement_value",
+        "currency",
+        "data_origin"
+      ],
+      "size_bytes": 15847410
+    },
+    {
+      "table": "fact_shipments",
+      "primary_key": "shipment_key",
+      "records": 30000,
+      "columns": [
+        "shipment_key",
+        "source_raw_id",
+        "shipment_id",
+        "invoice_no",
+        "created_date_key",
+        "delivered_date_key",
+        "customer_key",
+        "warehouse_key",
+        "carrier_key",
+        "country_key",
+        "created_at",
+        "delivered_at",
+        "promised_delivery_at",
+        "total_units",
+        "package_count",
+        "total_weight_kg",
+        "shipping_cost_gbp",
+        "delivery_duration_hours",
+        "delay_hours",
+        "is_on_time",
+        "sla_status",
+        "currency",
+        "data_origin"
+      ],
+      "size_bytes": 5229629
+    },
+    {
+      "table": "fact_finance",
+      "primary_key": "finance_key",
+      "records": 100000,
+      "columns": [
+        "finance_key",
+        "source_raw_id",
+        "transaction_id",
+        "date_key",
+        "finance_account_key",
+        "warehouse_key",
+        "reference_type",
+        "reference_id",
+        "amount",
+        "signed_amount",
+        "currency",
+        "data_origin"
+      ],
+      "size_bytes": 8369715
+    },
+    {
+      "table": "fact_procurement",
+      "primary_key": "procurement_key",
+      "records": 50000,
+      "columns": [
+        "procurement_key",
+        "source_raw_id",
+        "purchase_order_id",
+        "order_date_key",
+        "expected_date_key",
+        "actual_date_key",
+        "product_key",
+        "supplier_key",
+        "warehouse_key",
+        "original_stock_code",
+        "supplier_rank",
+        "order_status",
+        "ordered_quantity",
+        "received_quantity",
+        "accepted_quantity",
+        "rejected_quantity",
+        "outstanding_quantity",
+        "unit_cost",
+        "ordered_value",
+        "received_value",
+        "accepted_value",
+        "rejected_value",
+        "outstanding_value",
+        "expected_lead_time_days",
+        "actual_lead_time_days",
+        "delay_days",
+        "is_on_time",
+        "rejection_rate",
+        "fulfillment_rate",
+        "payment_terms_days",
+        "currency",
+        "data_origin"
+      ],
+      "size_bytes": 8825088
+    },
+    {
+      "table": "fact_opening_inventory",
+      "primary_key": "opening_inventory_key",
+      "records": 18498,
+      "columns": [
+        "opening_inventory_key",
+        "date_key",
+        "product_key",
+        "warehouse_key",
+        "opening_quantity",
+        "source_record_count",
+        "data_origin"
+      ],
+      "size_bytes": 688019
+    }
+  ],
+  "relationships": [
+    {
+      "from_table": "fact_retail_sales",
+      "from_column": "date_key",
+      "to_table": "dim_date",
+      "to_column": "date_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_retail_sales",
+      "from_column": "product_key",
+      "to_table": "dim_product",
+      "to_column": "product_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_retail_sales",
+      "from_column": "customer_key",
+      "to_table": "dim_customer",
+      "to_column": "customer_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_retail_sales",
+      "from_column": "country_key",
+      "to_table": "dim_country",
+      "to_column": "country_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_inventory_movements",
+      "from_column": "date_key",
+      "to_table": "dim_date",
+      "to_column": "date_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_inventory_movements",
+      "from_column": "product_key",
+      "to_table": "dim_product",
+      "to_column": "product_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_inventory_movements",
+      "from_column": "warehouse_key",
+      "to_table": "dim_warehouse",
+      "to_column": "warehouse_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_shipments",
+      "from_column": "delivered_date_key",
+      "to_table": "dim_date",
+      "to_column": "date_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_shipments",
+      "from_column": "customer_key",
+      "to_table": "dim_customer",
+      "to_column": "customer_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_shipments",
+      "from_column": "warehouse_key",
+      "to_table": "dim_warehouse",
+      "to_column": "warehouse_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_shipments",
+      "from_column": "carrier_key",
+      "to_table": "dim_carrier",
+      "to_column": "carrier_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_shipments",
+      "from_column": "country_key",
+      "to_table": "dim_country",
+      "to_column": "country_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_finance",
+      "from_column": "date_key",
+      "to_table": "dim_date",
+      "to_column": "date_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_finance",
+      "from_column": "finance_account_key",
+      "to_table": "dim_finance_account",
+      "to_column": "finance_account_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_finance",
+      "from_column": "warehouse_key",
+      "to_table": "dim_warehouse",
+      "to_column": "warehouse_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_procurement",
+      "from_column": "order_date_key",
+      "to_table": "dim_date",
+      "to_column": "date_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_procurement",
+      "from_column": "product_key",
+      "to_table": "dim_product",
+      "to_column": "product_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_procurement",
+      "from_column": "supplier_key",
+      "to_table": "dim_supplier",
+      "to_column": "supplier_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_procurement",
+      "from_column": "warehouse_key",
+      "to_table": "dim_warehouse",
+      "to_column": "warehouse_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_opening_inventory",
+      "from_column": "date_key",
+      "to_table": "dim_date",
+      "to_column": "date_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_opening_inventory",
+      "from_column": "product_key",
+      "to_table": "dim_product",
+      "to_column": "product_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_opening_inventory",
+      "from_column": "warehouse_key",
+      "to_table": "dim_warehouse",
+      "to_column": "warehouse_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": true
+    },
+    {
+      "from_table": "fact_shipments",
+      "from_column": "created_date_key",
+      "to_table": "dim_date",
+      "to_column": "date_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": false
+    },
+    {
+      "from_table": "fact_procurement",
+      "from_column": "expected_date_key",
+      "to_table": "dim_date",
+      "to_column": "date_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": false
+    },
+    {
+      "from_table": "fact_procurement",
+      "from_column": "actual_date_key",
+      "to_table": "dim_date",
+      "to_column": "date_key",
+      "cardinality": "many_to_one",
+      "cross_filter": "single",
+      "active": false
+    }
+  ],
+  "notes": [
+    "Historical retail data is real.",
+    "Operational datasets are synthetic.",
+    "Finance is not a complete accounting ledger.",
+    "Inventory closing measures represent the full period.",
+    "Disable automatic relationship detection.",
+    "Configure explicit data types before creating measures.",
+    "Mark dim_date as the date table using full_date."
+  ]
+}

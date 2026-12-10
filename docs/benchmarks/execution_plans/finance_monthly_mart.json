@@ -1,0 +1,72 @@
+{
+  "Plan": {
+    "Node Type": "Sort",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 31.89,
+    "Total Cost": 32.92,
+    "Plan Rows": 410,
+    "Plan Width": 64,
+    "Actual Rows": 25.0,
+    "Actual Loops": 1,
+    "Disabled": false,
+    "Sort Key": [
+      "year_month"
+    ],
+    "Sort Method": "quicksort",
+    "Sort Space Used": 25,
+    "Sort Space Type": "Memory",
+    "Shared Hit Blocks": 1,
+    "Shared Read Blocks": 0,
+    "Shared Dirtied Blocks": 0,
+    "Shared Written Blocks": 0,
+    "Local Hit Blocks": 0,
+    "Local Read Blocks": 0,
+    "Local Dirtied Blocks": 0,
+    "Local Written Blocks": 0,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0,
+    "Plans": [
+      {
+        "Node Type": "Seq Scan",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Relation Name": "mart_finance_monthly",
+        "Alias": "mart_finance_monthly",
+        "Startup Cost": 0.0,
+        "Total Cost": 14.1,
+        "Plan Rows": 410,
+        "Plan Width": 64,
+        "Actual Rows": 25.0,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Shared Hit Blocks": 1,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      }
+    ]
+  },
+  "Planning": {
+    "Shared Hit Blocks": 0,
+    "Shared Read Blocks": 0,
+    "Shared Dirtied Blocks": 0,
+    "Shared Written Blocks": 0,
+    "Local Hit Blocks": 0,
+    "Local Read Blocks": 0,
+    "Local Dirtied Blocks": 0,
+    "Local Written Blocks": 0,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  "Planning Time": 0.06,
+  "Triggers": [],
+  "Execution Time": 0.061
+}

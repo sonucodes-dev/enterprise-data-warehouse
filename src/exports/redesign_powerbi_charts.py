@@ -1,0 +1,511 @@
+﻿from pathlib import Path
+from datetime import datetime
+from collections import Counter
+import json
+import csv
+import shutil
+
+ROOT = Path(__file__).resolve().parents[2]
+
+BASE = ROOT / "reports/powerbi"
+DESIGN = BASE / "design_system"
+PROJECT = BASE / "NexusDW"
+REPORT = PROJECT / "NexusDW.Report"
+PAGES = REPORT / "definition/pages"
+DATA = BASE / "semantic_model/data"
+
+def read_json(path):
+    return json.loads(
+        path.read_text(encoding="utf-8-sig")
+    )
+
+def write_json(path, data):
+    path.write_text(
+        json.dumps(data, indent=2, ensure_ascii=False),
+        encoding="utf-8"
+    )
+
+tokens = read_json(DESIGN / "design_tokens.json")
+
+C = tokens["colors"]
+measure_colors = tokens["measure_colors"]
+category_colors = tokens["category_colors"]
+
+backup = (
+    ROOT / "data/processed/powerbi_backups"
+    / ("before_chart_v2_" + datetime.now().strftime("%Y%m%d_%H%M%S"))
+)
+
+shutil.copytree(REPORT, backup)
+
+def literal(value):
+    return {"expr": {"Literal": {"Value": value}}}
+
+def string(value):
+    return literal("'" + value.replace("'", "''") + "'")
+
+def number(value):
+    return literal(f"{value}D")
+
+def boolean(value):
+    return literal("true" if value else "false")
+
+def color(value):
+    return {"solid": {"color": string(value)}}
+
+def set_properties(objects, name, properties):
+
+    entries = objects.setdefault(name, [])
+
+    if not entries:
+        entries.append({"properties": {}})
+
+    for entry in entries:
+        entry.setdefault("properties", {}).update(properties)
+
+def field_details(visual):
+
+    result = []
+
+    for role, value in visual["query"]["queryState"].items():
+
+        for projection in value.get("projections", []):
+
+            field = projection.get("field", {})
+
+            for kind in ["Measure", "Column"]:
+
+                if kind not in field:
+                    continue
+
+                expression = field[kind]
+
+                result.append({
+                    "role": role,
+                    "kind": kind,
+                    "table": expression["Expression"]["SourceRef"]["Entity"],
+                    "name": expression["Property"],
+                    "query_ref": projection.get("queryRef")
+                })
+
+    return result
+
+def category_selector(table, column, value):
+
+    return {
+        "data": [{
+            "scopeId": {
+                "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                        "Column": {
+                            "Expression": {
+                                "SourceRef": {
+                                    "Entity": table
+                                }
+                            },
+                            "Property": column
+                        }
+                    },
+                    "Right": {
+                        "Literal": {
+                            "Value": "'" + value.replace("'", "''") + "'"
+                        }
+                    }
+                }
+            }
+        }]
+    }
+
+def available_categories(table, column):
+
+    path = DATA / f"{table}.csv"
+
+    if not path.exists():
+        return []
+
+    with path.open(
+        encoding="utf-8-sig", newline=""
+    ) as file:
+
+        reader = csv.DictReader(file)
+
+        if column not in (reader.fieldnames or []):
+            return []
+
+        return sorted({
+            row[column]
+            for row in reader
+            if row.get(column)
+        })
+
+category_cache = {}
+
+chart_types = {
+    "lineChart",
+    "clusteredBarChart",
+    "clusteredColumnChart",
+    "donutChart",
+    "pieChart",
+    "areaChart",
+    "barChart",
+    "columnChart"
+}
+
+chart_count = 0
+series_count = 0
+category_count = 0
+slicer_count = 0
+table_count = 0
+
+visual_types = Counter()
+details = []
+
+print("NEXUSDW PREMIUM SEMANTIC CHART ENGINE")
+print("=" * 80)
+print(f"Backup: {backup}")
+
+for page_path in sorted(PAGES.glob("*/page.json")):
+
+    page = read_json(page_path)
+    page_name = page["displayName"]
+    page_accent = tokens["pages"][page_name]["accent"]
+
+    page_charts = 0
+
+    for path in sorted(
+        (page_path.parent / "visuals").glob("*/visual.json")
+    ):
+
+        definition = read_json(path)
+
+        visual = definition["visual"]
+        kind = visual["visualType"]
+        objects = visual.setdefault("objects", {})
+
+        visual_types[kind] += 1
+
+        if kind in chart_types:
+
+            fields = field_details(visual)
+
+            measures = [
+                field for field in fields
+                if field["kind"] == "Measure"
+            ]
+
+            categories = [
+                field for field in fields
+                if field["kind"] == "Column"
+            ]
+
+            if not measures:
+                raise ValueError(
+                    f"Chart has no recognized measure: {path}"
+                )
+
+            # Remove old autogenerated color assignments.
+            # Rebuild using centralized semantic tokens.
+
+            points = []
+
+            primary = measure_colors.get(
+                measures[0]["name"],
+                page_accent
+            )
+
+            points.append({
+                "properties": {
+                    "fill": color(primary)
+                }
+            })
+
+            # Explicit colors for multi-measure charts.
+
+            if len(measures) > 1:
+
+                for measure in measures:
+
+                    accent = measure_colors.get(
+                        measure["name"],
+                        page_accent
+                    )
+
+                    if not measure["query_ref"]:
+                        raise ValueError(
+                            "Missing series queryRef"
+                        )
+
+                    points.append({
+                        "selector": {
+                            "metadata": measure["query_ref"]
+                        },
+                        "properties": {
+                            "fill": color(accent)
+                        }
+                    })
+
+            series_count += len(measures)
+
+            # Explicit category colors from actual CSV values.
+            # Case-insensitive matching prevents mismatches
+            # between display labels and source data.
+
+            assigned_categories = []
+
+            if categories and kind != "lineChart":
+
+                category = categories[0]
+
+                palette = category_colors.get(
+                    category["name"]
+                )
+
+                if palette:
+
+                    cache_key = (
+                        category["table"],
+                        category["name"]
+                    )
+
+                    if cache_key not in category_cache:
+
+                        category_cache[cache_key] = available_categories(
+                            *cache_key
+                        )
+
+                    actual_values = category_cache[cache_key]
+
+                    lookup = {
+                        key.casefold(): value
+                        for key, value in palette.items()
+                    }
+
+                    for actual in actual_values:
+
+                        accent = lookup.get(actual.casefold())
+
+                        if accent is None:
+                            continue
+
+                        points.append({
+                            "selector": category_selector(
+                                category["table"],
+                                category["name"],
+                                actual
+                            ),
+                            "properties": {
+                                "fill": color(accent)
+                            }
+                        })
+
+                        category_count += 1
+
+                        assigned_categories.append({
+                            "category": actual,
+                            "color": accent
+                        })
+
+            objects["dataPoint"] = points
+
+            # Clean axis formatting.
+
+            if kind not in {"donutChart", "pieChart"}:
+
+                for axis in ["categoryAxis", "valueAxis"]:
+
+                    set_properties(
+                        objects,
+                        axis,
+                        {
+                            "labelColor": color(
+                                C["text_secondary"]
+                            ),
+                            "fontSize": number(11),
+                            "showAxisTitle": boolean(False)
+                        }
+                    )
+
+                set_properties(
+                    objects,
+                    "valueAxis",
+                    {
+                        "gridlineShow": boolean(True),
+                        "gridlineColor": color(C["gridline"]),
+                        "gridlineThickness": number(1)
+                    }
+                )
+
+            # Refined line chart treatment.
+
+            if kind in {"lineChart", "areaChart"}:
+
+                set_properties(
+                    objects,
+                    "lineStyles",
+                    {
+                        "strokeWidth": number(3)
+                    }
+                )
+
+            # Clear legends without overwhelming charts.
+
+            show_legend = (
+                kind in {"donutChart", "pieChart"}
+                or len(measures) > 1
+            )
+
+            set_properties(
+                objects,
+                "legend",
+                {
+                    "show": boolean(show_legend),
+                    "labelColor": color(C["text_secondary"]),
+                    "fontSize": number(11),
+                    "showTitle": boolean(False),
+                    "position": string(
+                        "Right"
+                        if kind in {"donutChart", "pieChart"}
+                        else "Top"
+                    )
+                }
+            )
+
+            set_properties(
+                objects,
+                "labels",
+                {
+                    "color": color(C["text_secondary"]),
+                    "fontSize": number(11)
+                }
+            )
+
+            # Preserve negative values and source measures.
+
+            details.append({
+                "page": page_name,
+                "visual_id": definition["name"],
+                "visual_type": kind,
+                "series": [
+                    {
+                        "measure": item["name"],
+                        "color": measure_colors.get(
+                            item["name"], page_accent
+                        )
+                    }
+                    for item in measures
+                ],
+                "category_colors": assigned_categories
+            })
+
+            chart_count += 1
+            page_charts += 1
+
+        elif kind == "slicer":
+
+            set_properties(
+                objects,
+                "items",
+                {
+                    "fontColor": color(C["text_primary"]),
+                    "textSize": number(12),
+                    "background": color(C["visual"])
+                }
+            )
+
+            set_properties(
+                objects,
+                "header",
+                {
+                    "fontColor": color(C["text_secondary"]),
+                    "textSize": number(12)
+                }
+            )
+
+            slicer_count += 1
+
+        elif kind == "tableEx":
+
+            set_properties(
+                objects,
+                "columnHeaders",
+                {
+                    "fontColor": color(C["text_primary"]),
+                    "backColor": color(C["elevated"]),
+                    "fontSize": number(12),
+                    "bold": boolean(True)
+                }
+            )
+
+            set_properties(
+                objects,
+                "values",
+                {
+                    "fontColorPrimary": color(
+                        C["text_primary"]
+                    ),
+                    "fontColorSecondary": color(
+                        C["text_secondary"]
+                    ),
+                    "backColorPrimary": color(C["visual"]),
+                    "backColorSecondary": color(C["surface"]),
+                    "fontSize": number(11)
+                }
+            )
+
+            set_properties(
+                objects,
+                "grid",
+                {
+                    "gridVertical": boolean(False),
+                    "gridHorizontal": boolean(True),
+                    "gridHorizontalColor": color(C["border"]),
+                    "rowPadding": number(6)
+                }
+            )
+
+            table_count += 1
+
+        else:
+            continue
+
+        write_json(path, definition)
+
+    print(
+        f"{page_name:<35} "
+        f"{page_charts:>2} charts styled"
+    )
+
+assert chart_count == 27, chart_count
+assert slicer_count == 9, slicer_count
+assert table_count == 1, table_count
+assert sum(visual_types.values()) == 73
+
+summary = {
+    "design_version": "2.0.0",
+    "charts_styled": chart_count,
+    "measure_series_configured": series_count,
+    "category_color_assignments": category_count,
+    "slicers_styled": slicer_count,
+    "tables_styled": table_count,
+    "visual_types": dict(visual_types),
+    "backup": str(backup),
+    "desktop_rendering_verified": False,
+    "details": details
+}
+
+write_json(
+    DESIGN / "premium_chart_summary.json",
+    summary
+)
+
+print("=" * 80)
+print(f"Charts styled: {chart_count}")
+print(f"Measure series configured: {series_count}")
+print(f"Category color assignments: {category_count}")
+print(f"Slicers styled: {slicer_count}")
+print(f"Tables styled: {table_count}")
+print("Visual definitions preserved: 73")
+print("Original data bindings: PRESERVED")
+print("Semantic chart color engine completed.")
+print("Desktop rendering validation pending.")

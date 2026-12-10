@@ -1,0 +1,347 @@
+{
+  "design_version": "2.0.0",
+  "theme_registered": "NexusDW-Premium-V2.json",
+  "visual_surfaces_updated": 73,
+  "kpi_cards_updated": 36,
+  "exact_count_cards": 18,
+  "compact_currency_cards": 11,
+  "percentage_cards": 5,
+  "decimal_cards": 2,
+  "pages": {
+    "Executive Overview": 6,
+    "Sales Intelligence": 6,
+    "Procurement Intelligence": 6,
+    "Inventory Intelligence": 4,
+    "Financial Intelligence": 4,
+    "Logistics Intelligence": 6,
+    "Data Quality and Engineering": 4
+  },
+  "backup": "D:\\Projects\\enterprise-data-warehouse\\data\\processed\\powerbi_backups\\before_kpi_v2_20261210_095705",
+  "desktop_rendering_verified": false,
+  "details": [
+    {
+      "page": "Executive Overview",
+      "measure": "On Time Delivery Rate",
+      "visual_type": "cardVisual",
+      "accent": "#2DD4BF",
+      "display_units": 1,
+      "precision": 2,
+      "visual_id": "0220dbfe7b4515272640"
+    },
+    {
+      "page": "Executive Overview",
+      "measure": "Closing Units Full Period",
+      "visual_type": "cardVisual",
+      "accent": "#2DD4BF",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "5f2939bab74a58b391ae"
+    },
+    {
+      "page": "Executive Overview",
+      "measure": "Completed Shipments",
+      "visual_type": "cardVisual",
+      "accent": "#60A5FA",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "6bdd138dadef5becba76"
+    },
+    {
+      "page": "Executive Overview",
+      "measure": "Gross Sales",
+      "visual_type": "cardVisual",
+      "accent": "#38BDF8",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "c7009ff233fca3e59932"
+    },
+    {
+      "page": "Executive Overview",
+      "measure": "Sales Orders",
+      "visual_type": "cardVisual",
+      "accent": "#818CF8",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "d3188ff0ad79093e4477"
+    },
+    {
+      "page": "Executive Overview",
+      "measure": "Purchase Orders",
+      "visual_type": "cardVisual",
+      "accent": "#C084FC",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "f045f2dd8a2920735d02"
+    },
+    {
+      "page": "Sales Intelligence",
+      "measure": "Sales Orders",
+      "visual_type": "cardVisual",
+      "accent": "#818CF8",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "17530fa4d0d2f3e6144a"
+    },
+    {
+      "page": "Sales Intelligence",
+      "measure": "Average Order Value",
+      "visual_type": "cardVisual",
+      "accent": "#38BDF8",
+      "display_units": 1,
+      "precision": 2,
+      "visual_id": "380a4c479117cf1e0f81"
+    },
+    {
+      "page": "Sales Intelligence",
+      "measure": "Units Sold",
+      "visual_type": "cardVisual",
+      "accent": "#60A5FA",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "8690e16c5bec9a5ee74b"
+    },
+    {
+      "page": "Sales Intelligence",
+      "measure": "Gross Sales",
+      "visual_type": "cardVisual",
+      "accent": "#38BDF8",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "9617db0e172c4f652e08"
+    },
+    {
+      "page": "Sales Intelligence",
+      "measure": "Known Customers",
+      "visual_type": "cardVisual",
+      "accent": "#2DD4BF",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "a80957c88ce94ee57172"
+    },
+    {
+      "page": "Sales Intelligence",
+      "measure": "Net Merchandise Sales",
+      "visual_type": "cardVisual",
+      "accent": "#A78BFA",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "b545b611f21a9ad04c91"
+    },
+    {
+      "page": "Procurement Intelligence",
+      "measure": "Purchase Orders",
+      "visual_type": "cardVisual",
+      "accent": "#C084FC",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "0370b451caa6402660ab"
+    },
+    {
+      "page": "Procurement Intelligence",
+      "measure": "Outstanding Value",
+      "visual_type": "cardVisual",
+      "accent": "#FBBF24",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "1277293f4dc16627959b"
+    },
+    {
+      "page": "Procurement Intelligence",
+      "measure": "Accepted Value",
+      "visual_type": "cardVisual",
+      "accent": "#34D399",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "56d6ff41b3fcd95fd96a"
+    },
+    {
+      "page": "Procurement Intelligence",
+      "measure": "Fulfillment Rate",
+      "visual_type": "cardVisual",
+      "accent": "#2DD4BF",
+      "display_units": 1,
+      "precision": 2,
+      "visual_id": "7f79f093d9de06d48820"
+    },
+    {
+      "page": "Procurement Intelligence",
+      "measure": "Ordered Value",
+      "visual_type": "cardVisual",
+      "accent": "#60A5FA",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "e0ce33f9a34607ccbadd"
+    },
+    {
+      "page": "Procurement Intelligence",
+      "measure": "Supplier Rejection Rate",
+      "visual_type": "cardVisual",
+      "accent": "#FB7185",
+      "display_units": 1,
+      "precision": 2,
+      "visual_id": "f0e6fd149bc134bd6c7b"
+    },
+    {
+      "page": "Inventory Intelligence",
+      "measure": "Inventory Movements",
+      "visual_type": "cardVisual",
+      "accent": "#A78BFA",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "4c51435f7d0257f40642"
+    },
+    {
+      "page": "Inventory Intelligence",
+      "measure": "Capacity Utilization",
+      "visual_type": "cardVisual",
+      "accent": "#2DD4BF",
+      "display_units": 1,
+      "precision": 2,
+      "visual_id": "5d40207852b2286d1dc4"
+    },
+    {
+      "page": "Inventory Intelligence",
+      "measure": "Inventory Damage Value",
+      "visual_type": "cardVisual",
+      "accent": "#FB7185",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "c9bdcac41978cd664ddf"
+    },
+    {
+      "page": "Inventory Intelligence",
+      "measure": "Closing Units Full Period",
+      "visual_type": "cardVisual",
+      "accent": "#2DD4BF",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "e3b75b4e6c58c170edbb"
+    },
+    {
+      "page": "Financial Intelligence",
+      "measure": "Simulated Other Income",
+      "visual_type": "cardVisual",
+      "accent": "#34D399",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "44722883d59aa2c08de4"
+    },
+    {
+      "page": "Financial Intelligence",
+      "measure": "Simulated Expenses",
+      "visual_type": "cardVisual",
+      "accent": "#FB923C",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "4c6c8a6c1cd7e4eb0004"
+    },
+    {
+      "page": "Financial Intelligence",
+      "measure": "Net Ledger Amount",
+      "visual_type": "cardVisual",
+      "accent": "#64748B",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "8715dff30d0abdc24d19"
+    },
+    {
+      "page": "Financial Intelligence",
+      "measure": "Financial Transactions",
+      "visual_type": "cardVisual",
+      "accent": "#818CF8",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "bbe70dd7d9e75604cc56"
+    },
+    {
+      "page": "Logistics Intelligence",
+      "measure": "Completed Shipments",
+      "visual_type": "cardVisual",
+      "accent": "#60A5FA",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "43f21fa4674b2f9e204e"
+    },
+    {
+      "page": "Logistics Intelligence",
+      "measure": "Total Shipping Cost",
+      "visual_type": "cardVisual",
+      "accent": "#60A5FA",
+      "display_units": 0,
+      "precision": 2,
+      "visual_id": "688814899722b6c25201"
+    },
+    {
+      "page": "Logistics Intelligence",
+      "measure": "On Time Shipments",
+      "visual_type": "cardVisual",
+      "accent": "#34D399",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "7e6f92dfa311042a4650"
+    },
+    {
+      "page": "Logistics Intelligence",
+      "measure": "Late Shipments",
+      "visual_type": "cardVisual",
+      "accent": "#FB7185",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "9547a6a9f8c6f843b8e0"
+    },
+    {
+      "page": "Logistics Intelligence",
+      "measure": "On Time Delivery Rate",
+      "visual_type": "cardVisual",
+      "accent": "#2DD4BF",
+      "display_units": 1,
+      "precision": 2,
+      "visual_id": "d11b22b8090f9ef18fda"
+    },
+    {
+      "page": "Logistics Intelligence",
+      "measure": "Average Delivery Hours",
+      "visual_type": "cardVisual",
+      "accent": "#FBBF24",
+      "display_units": 1,
+      "precision": 2,
+      "visual_id": "e66ad7e8dc4d4e789faf"
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "measure": "Passed dbt Tests",
+      "visual_type": "cardVisual",
+      "accent": "#34D399",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "00ddc915b009c47c3960"
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "measure": "Benchmark Scenarios",
+      "visual_type": "cardVisual",
+      "accent": "#A78BFA",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "2ab3a2a038671ca34592"
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "measure": "Verified Export Files",
+      "visual_type": "cardVisual",
+      "accent": "#34D399",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "53fff1e3f74aec92f525"
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "measure": "Cross Format Comparisons",
+      "visual_type": "cardVisual",
+      "accent": "#38BDF8",
+      "display_units": 1,
+      "precision": 0,
+      "visual_id": "eee31f7be09d6613a4ed"
+    }
+  ]
+}

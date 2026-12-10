@@ -1,0 +1,11 @@
+{
+  "page": "Executive Overview",
+  "visuals_generated": 10,
+  "kpi_cards": 6,
+  "charts": 4,
+  "field_bindings_validated": 15,
+  "canvas_width": 1600,
+  "canvas_height": 900,
+  "status": "PASSED",
+  "desktop_rendering_verified": false
+}

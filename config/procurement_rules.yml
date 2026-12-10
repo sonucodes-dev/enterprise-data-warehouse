@@ -1,0 +1,31 @@
+﻿procurement_rules:
+  quantity:
+    minimum: 10
+    maximum: 500
+
+  unit_cost:
+    minimum: 0.50
+    maximum: 50.00
+
+  purchase_order_status:
+    RECEIVED: 80
+    PARTIALLY_RECEIVED: 10
+    CANCELLED: 5
+    PENDING: 5
+
+  delivery:
+    early_days_max: 3
+    late_days_max: 15
+
+  quality:
+    rejection_probability: 0.05
+    maximum_rejection_rate: 0.10
+
+  payment_terms:
+    - 15
+    - 30
+    - 45
+    - 60
+
+  currency: GBP
+  decimal_places: 2

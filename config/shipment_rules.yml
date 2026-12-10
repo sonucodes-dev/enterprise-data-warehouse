@@ -1,0 +1,30 @@
+﻿shipment_rules:
+  events_per_shipment: 5
+
+  event_sequence:
+    - CREATED
+    - PICKED
+    - DISPATCHED
+    - IN_TRANSIT
+    - DELIVERED
+
+  processing:
+    picking_hours_min: 1
+    picking_hours_max: 12
+    dispatch_hours_min: 2
+    dispatch_hours_max: 24
+
+  delivery:
+    domestic_days_min: 1
+    domestic_days_max: 5
+    international_days_min: 3
+    international_days_max: 21
+
+  package:
+    weight_kg_min: 0.10
+    weight_kg_max: 25.00
+
+  shipping_cost:
+    base_cost_gbp: 3.50
+    cost_per_kg_gbp: 1.25
+    international_multiplier: 2.5

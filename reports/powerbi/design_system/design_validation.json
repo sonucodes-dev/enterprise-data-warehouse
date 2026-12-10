@@ -1,0 +1,70 @@
+{
+  "design_version": "2.0.0",
+  "color_tokens": 21,
+  "page_identities": 7,
+  "measure_color_mappings": 47,
+  "category_color_groups": 7,
+  "category_color_mappings": 31,
+  "contrast_checks": 9,
+  "contrast_checks_passed": 9,
+  "contrast_details": [
+    {
+      "foreground": "text_primary",
+      "background": "canvas",
+      "ratio": 18.58,
+      "passed": true
+    },
+    {
+      "foreground": "text_primary",
+      "background": "visual",
+      "ratio": 16.51,
+      "passed": true
+    },
+    {
+      "foreground": "text_primary",
+      "background": "elevated",
+      "ratio": 14.57,
+      "passed": true
+    },
+    {
+      "foreground": "text_secondary",
+      "background": "canvas",
+      "ratio": 11.1,
+      "passed": true
+    },
+    {
+      "foreground": "text_secondary",
+      "background": "visual",
+      "ratio": 9.87,
+      "passed": true
+    },
+    {
+      "foreground": "text_secondary",
+      "background": "elevated",
+      "ratio": 8.71,
+      "passed": true
+    },
+    {
+      "foreground": "text_muted",
+      "background": "canvas",
+      "ratio": 7.58,
+      "passed": true
+    },
+    {
+      "foreground": "text_muted",
+      "background": "visual",
+      "ratio": 6.74,
+      "passed": true
+    },
+    {
+      "foreground": "text_muted",
+      "background": "elevated",
+      "ratio": 5.94,
+      "passed": true
+    }
+  ],
+  "backup_path": "D:\\Projects\\enterprise-data-warehouse\\data\\processed\\powerbi_backups\\premium_v2_20261210_095522",
+  "theme_generated": true,
+  "theme_applied": false,
+  "status": "PASSED"
+}

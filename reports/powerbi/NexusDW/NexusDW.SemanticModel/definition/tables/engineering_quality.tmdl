@@ -1,0 +1,47 @@
+table engineering_quality
+	lineageTag: 9997e1d7-0323-47b3-ba58-67e85cddab45
+
+	measure 'Passed dbt Tests' = CALCULATE(SUM(engineering_quality[metric_value]), engineering_quality[metric_name] = "dbt_tests_passed")
+		formatString: #,##0
+		lineageTag: 8b185e95-8694-46ab-bc06-9c02673973e8
+
+	measure 'Verified Export Files' = CALCULATE(SUM(engineering_quality[metric_value]), engineering_quality[metric_name] = "export_files_validated")
+		formatString: #,##0
+		lineageTag: 785e86b1-16e9-4618-bdf7-a638b690a74c
+
+	measure 'Cross Format Comparisons' = CALCULATE(SUM(engineering_quality[metric_value]), engineering_quality[metric_name] = "cross_format_comparisons")
+		formatString: #,##0
+		lineageTag: 8851353d-6070-4acd-9758-17823dfbf7f8
+
+	measure 'Benchmark Scenarios' = CALCULATE(SUM(engineering_quality[metric_value]), engineering_quality[metric_name] = "benchmark_scenarios")
+		formatString: #,##0
+		lineageTag: c1a2dc60-ffb9-4b68-82f4-1b1a0600dc0d
+
+	column metric_name
+		dataType: string
+		lineageTag: 896118e7-b697-429b-8cca-34a070c91e7a
+		summarizeBy: none
+		sourceColumn: metric_name
+
+	column metric_value
+		dataType: int64
+		lineageTag: 97dddc72-a0db-4ce4-a9bb-01c62a4f7450
+		summarizeBy: none
+		sourceColumn: metric_value
+
+	column category
+		dataType: string
+		lineageTag: d28ffdf4-2fbf-463d-9fb7-bad5624c38e3
+		summarizeBy: none
+		sourceColumn: category
+
+	partition engineering_quality = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/engineering_quality.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"metric_name", type text}, {"metric_value", Int64.Type}, {"category", type text}}, "en-GB")
+				in
+				    Typed
+

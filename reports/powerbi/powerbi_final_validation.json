@@ -1,0 +1,17 @@
+{
+  "project": "NexusDW",
+  "validated_at_utc": "2026-12-10T04:12:33.915281+00:00",
+  "report_pages": 7,
+  "visual_definitions": 73,
+  "semantic_model_tables": 16,
+  "dax_measures": 47,
+  "relationships": 25,
+  "previous_schema_checks_passed": 86,
+  "previous_field_bindings_validated": 105,
+  "visual_overlaps": 0,
+  "canvas_validation": "PASSED",
+  "initial_desktop_rendering": "USER_VERIFIED",
+  "post_polish_rendering": "PENDING",
+  "public_powerbi_deployment": false,
+  "status": "STATIC_VALIDATION_PASSED"
+}

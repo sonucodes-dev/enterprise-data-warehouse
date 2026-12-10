@@ -1,0 +1,16 @@
+{
+  "project": "NexusDW",
+  "model_tables": 16,
+  "measure_definitions": 47,
+  "relationships": 25,
+  "relationship_endpoints": 50,
+  "source_files": 16,
+  "source_size_bytes": 167421091,
+  "report_pages": 7,
+  "visuals": 73,
+  "field_bindings": 105,
+  "schema_validation": "PASSED",
+  "preflight_status": "PASSED",
+  "desktop_runtime_verified": false,
+  "data_refresh_verified": false
+}

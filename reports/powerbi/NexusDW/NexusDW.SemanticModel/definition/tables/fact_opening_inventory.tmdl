@@ -1,0 +1,62 @@
+table fact_opening_inventory
+	lineageTag: 3ab0dbd3-c6d3-4a53-a4e4-383131f8a71c
+
+	column opening_inventory_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 3fd39648-fbff-4ef3-9e8a-7a8f97feb1be
+		summarizeBy: none
+		sourceColumn: opening_inventory_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: fda17b0a-d9f3-4f92-b73a-fa300ba0be6a
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: b25b0fb6-45a7-468b-88a2-5450ab0f6c5a
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column warehouse_key
+		dataType: int64
+		isHidden
+		lineageTag: 7156d788-25c1-43ac-b15d-9428f2670e64
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+	column opening_quantity
+		dataType: int64
+		lineageTag: 5469800d-ab05-4365-b10d-09c6f142e934
+		summarizeBy: none
+		sourceColumn: opening_quantity
+
+	column source_record_count
+		dataType: int64
+		lineageTag: 17e5ec71-4e15-46b8-b5df-5c9d756291fb
+		summarizeBy: none
+		sourceColumn: source_record_count
+
+	column data_origin
+		dataType: string
+		lineageTag: 06e44f3a-1e44-4b62-9a16-1ff0e42bbe27
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition fact_opening_inventory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_opening_inventory.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"opening_inventory_key", Int64.Type}, {"date_key", Int64.Type}, {"product_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"opening_quantity", Int64.Type}, {"source_record_count", Int64.Type}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

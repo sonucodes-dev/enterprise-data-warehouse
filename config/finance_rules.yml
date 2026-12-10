@@ -1,0 +1,34 @@
+﻿finance_rules:
+  transaction_types:
+    SHIPPING_EXPENSE: 30
+    WAREHOUSE_EXPENSE: 20
+    MARKETING_EXPENSE: 15
+    ADMIN_EXPENSE: 10
+    PAYMENT_PROCESSING_FEE: 10
+    INVENTORY_LOSS: 10
+    OTHER_INCOME: 5
+
+  amount_ranges:
+    SHIPPING_EXPENSE: [5, 500]
+    WAREHOUSE_EXPENSE: [50, 2500]
+    MARKETING_EXPENSE: [25, 1500]
+    ADMIN_EXPENSE: [10, 1000]
+    PAYMENT_PROCESSING_FEE: [0.10, 50]
+    INVENTORY_LOSS: [1, 250]
+    OTHER_INCOME: [5, 500]
+
+  departments:
+    - Logistics
+    - Operations
+    - Marketing
+    - Administration
+    - Finance
+
+  payment_methods:
+    - Bank Transfer
+    - Credit Card
+    - Direct Debit
+    - Cash
+
+  currency: GBP
+  decimal_places: 2

@@ -1,0 +1,29 @@
+// NexusDW Procurement measures
+// Create each measure individually in Power BI
+
+Purchase Orders =
+COUNTROWS(fact_procurement)
+
+Ordered Value =
+SUM(fact_procurement[ordered_value])
+
+Accepted Value =
+SUM(fact_procurement[accepted_value])
+
+Outstanding Value =
+SUM(fact_procurement[outstanding_value])
+
+Ordered Quantity =
+SUM(fact_procurement[ordered_quantity])
+
+Active Ordered Quantity =
+CALCULATE([Ordered Quantity], fact_procurement[order_status] <> "CANCELLED")
+
+Received Quantity =
+SUM(fact_procurement[received_quantity])
+
+Fulfillment Rate =
+DIVIDE([Received Quantity], [Active Ordered Quantity])
+
+Supplier Rejection Rate =
+DIVIDE(SUM(fact_procurement[rejected_quantity]), [Received Quantity])

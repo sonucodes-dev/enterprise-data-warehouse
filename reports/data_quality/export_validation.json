@@ -1,0 +1,11 @@
+{
+  "datasets_validated": 28,
+  "files_validated": 84,
+  "analytical_rows_validated": 59430,
+  "cross_format_cell_comparisons": 1224054,
+  "executive_kpis_validated": 15,
+  "powerbi_csv_files": 28,
+  "web_parquet_files": 28,
+  "web_json_files": 28,
+  "status": "PASSED"
+}

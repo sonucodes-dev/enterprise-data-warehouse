@@ -1,0 +1,194 @@
+{
+  "Plan": {
+    "Node Type": "Aggregate",
+    "Strategy": "Sorted",
+    "Partial Mode": "Finalize",
+    "Parallel Aware": false,
+    "Async Capable": false,
+    "Startup Cost": 27142.05,
+    "Total Cost": 27154.45,
+    "Plan Rows": 40,
+    "Plan Width": 40,
+    "Actual Rows": 43.0,
+    "Actual Loops": 1,
+    "Disabled": false,
+    "Group Key": [
+      "country_key"
+    ],
+    "Shared Hit Blocks": 11704,
+    "Shared Read Blocks": 6735,
+    "Shared Dirtied Blocks": 0,
+    "Shared Written Blocks": 0,
+    "Local Hit Blocks": 0,
+    "Local Read Blocks": 0,
+    "Local Dirtied Blocks": 0,
+    "Local Written Blocks": 0,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0,
+    "Plans": [
+      {
+        "Node Type": "Gather Merge",
+        "Parent Relationship": "Outer",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 27142.05,
+        "Total Cost": 27153.23,
+        "Plan Rows": 96,
+        "Plan Width": 40,
+        "Actual Rows": 113.0,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Workers Planned": 2,
+        "Workers Launched": 2,
+        "Shared Hit Blocks": 11704,
+        "Shared Read Blocks": 6735,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 26142.03,
+            "Total Cost": 26142.13,
+            "Plan Rows": 40,
+            "Plan Width": 40,
+            "Actual Rows": 37.67,
+            "Actual Loops": 3,
+            "Disabled": false,
+            "Sort Key": [
+              "country_key"
+            ],
+            "Sort Method": "quicksort",
+            "Sort Space Used": 28,
+            "Sort Space Type": "Memory",
+            "Shared Hit Blocks": 11704,
+            "Shared Read Blocks": 6735,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Workers": [
+              {
+                "Worker Number": 0,
+                "Sort Method": "quicksort",
+                "Sort Space Used": 28,
+                "Sort Space Type": "Memory"
+              },
+              {
+                "Worker Number": 1,
+                "Sort Method": "quicksort",
+                "Sort Space Used": 28,
+                "Sort Space Type": "Memory"
+              }
+            ],
+            "Plans": [
+              {
+                "Node Type": "Aggregate",
+                "Strategy": "Hashed",
+                "Partial Mode": "Partial",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 26140.46,
+                "Total Cost": 26140.96,
+                "Plan Rows": 40,
+                "Plan Width": 40,
+                "Actual Rows": 37.67,
+                "Actual Loops": 3,
+                "Disabled": false,
+                "Group Key": [
+                  "country_key"
+                ],
+                "Planned Partitions": 0,
+                "HashAgg Batches": 1,
+                "Peak Memory Usage": 40,
+                "Disk Usage": 0,
+                "Shared Hit Blocks": 11688,
+                "Shared Read Blocks": 6735,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Workers": [
+                  {
+                    "Worker Number": 0,
+                    "HashAgg Batches": 1,
+                    "Peak Memory Usage": 40,
+                    "Disk Usage": 0
+                  },
+                  {
+                    "Worker Number": 1,
+                    "HashAgg Batches": 1,
+                    "Peak Memory Usage": 40,
+                    "Disk Usage": 0
+                  }
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": true,
+                    "Async Capable": false,
+                    "Relation Name": "fact_retail_sales",
+                    "Alias": "fact_retail_sales",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 23982.22,
+                    "Plan Rows": 431648,
+                    "Plan Width": 14,
+                    "Actual Rows": 345625.67,
+                    "Actual Loops": 3,
+                    "Disabled": false,
+                    "Filter": "(transaction_type = 'SALE'::text)",
+                    "Rows Removed by Filter": 10165,
+                    "Shared Hit Blocks": 11688,
+                    "Shared Read Blocks": 6735,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Workers": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "Planning": {
+    "Shared Hit Blocks": 0,
+    "Shared Read Blocks": 0,
+    "Shared Dirtied Blocks": 0,
+    "Shared Written Blocks": 0,
+    "Local Hit Blocks": 0,
+    "Local Read Blocks": 0,
+    "Local Dirtied Blocks": 0,
+    "Local Written Blocks": 0,
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0
+  },
+  "Planning Time": 0.132,
+  "Triggers": [],
+  "Execution Time": 181.745
+}

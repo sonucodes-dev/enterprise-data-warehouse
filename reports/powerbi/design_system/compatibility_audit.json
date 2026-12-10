@@ -1,0 +1,69 @@
+{
+  "business_tables": [
+    "dim_carrier",
+    "dim_country",
+    "dim_customer",
+    "dim_date",
+    "dim_finance_account",
+    "dim_product",
+    "dim_supplier",
+    "dim_warehouse",
+    "engineering_benchmarks",
+    "engineering_quality",
+    "fact_finance",
+    "fact_inventory_movements",
+    "fact_opening_inventory",
+    "fact_procurement",
+    "fact_retail_sales",
+    "fact_shipments"
+  ],
+  "automatic_date_tables": [
+    "DateTableTemplate_c238f005-6223-4ac3-a3d8-ef64c943512b",
+    "LocalDateTable_3969f5de-254d-46d8-9d62-2f174d4ceb12",
+    "LocalDateTable_4338ad01-05fc-4c49-8355-517042e38fbb",
+    "LocalDateTable_45b47263-1843-44dc-b566-556397d5a591",
+    "LocalDateTable_950e085f-1a0e-4792-86b2-56ed4a6abe4e",
+    "LocalDateTable_b976ee52-54ae-4b41-b80b-c3e6e92dd851",
+    "LocalDateTable_c6f928b6-70d1-4838-b280-008bb2b06c4b",
+    "LocalDateTable_e4a088ec-0a1f-414f-9615-890063a177a1",
+    "LocalDateTable_ec5f79eb-03e3-42d4-9fe7-153506118bfe"
+  ],
+  "unexpected_tables": [],
+  "missing_business_tables": [],
+  "schema_availability": [
+    {
+      "declared_schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+      "official_mirror": "https://raw.githubusercontent.com/microsoft/json-schemas/main/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+      "available": false,
+      "attempts": [
+        {
+          "url": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+          "http_status": 404
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/json-schemas/main/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+          "http_status": 404
+        }
+      ]
+    },
+    {
+      "declared_schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+      "official_mirror": "https://raw.githubusercontent.com/microsoft/json-schemas/main/fabric/item/report/definition/report/3.4.0/schema.json",
+      "available": false,
+      "attempts": [
+        {
+          "url": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+          "http_status": 404
+        },
+        {
+          "url": "https://raw.githubusercontent.com/microsoft/json-schemas/main/fabric/item/report/definition/report/3.4.0/schema.json",
+          "http_status": 404
+        }
+      ]
+    }
+  ],
+  "exact_schema_versions_available": 0,
+  "semantic_model_modified": false,
+  "report_definitions_modified": false,
+  "validator_backup": "D:\\Projects\\enterprise-data-warehouse\\data\\processed\\powerbi_backups\\validator_20261210_102305"
+}

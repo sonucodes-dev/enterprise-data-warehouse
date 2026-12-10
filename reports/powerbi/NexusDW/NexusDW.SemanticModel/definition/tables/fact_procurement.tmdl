@@ -1,0 +1,252 @@
+table fact_procurement
+	lineageTag: e5243537-c385-4eca-b89f-03670936a1b9
+
+	measure 'Purchase Orders' = COUNTROWS(fact_procurement)
+		formatString: #,##0
+		lineageTag: 1920fc9c-fda1-4b8c-9ac5-b838804701f3
+
+	measure 'Ordered Value' = SUM(fact_procurement[ordered_value])
+		formatString: £#,##0.00
+		lineageTag: 7120642e-5e82-4391-a44e-4ca73ea4eecb
+
+	measure 'Accepted Value' = SUM(fact_procurement[accepted_value])
+		formatString: £#,##0.00
+		lineageTag: a389e690-3fbc-43c0-be90-dc596fa05297
+
+	measure 'Outstanding Value' = SUM(fact_procurement[outstanding_value])
+		formatString: £#,##0.00
+		lineageTag: 452e0085-27e1-4797-b4d3-ec0f38b3911f
+
+	measure 'Ordered Quantity' = SUM(fact_procurement[ordered_quantity])
+		formatString: #,##0
+		lineageTag: 4422f598-5912-4ffd-9e3d-76189bd58908
+
+	measure 'Active Ordered Quantity' = CALCULATE([Ordered Quantity], fact_procurement[order_status] <> "CANCELLED")
+		formatString: #,##0
+		lineageTag: 8da7c9d2-d48a-4dd0-883b-2a084de16679
+
+	measure 'Received Quantity' = SUM(fact_procurement[received_quantity])
+		formatString: #,##0
+		lineageTag: bd40ce17-1ecc-4ecf-8441-89d54323553a
+
+	measure 'Fulfillment Rate' = DIVIDE([Received Quantity], [Active Ordered Quantity])
+		formatString: 0.00%
+		lineageTag: 4c01056f-0151-454c-8e32-c7b7c6df79c7
+
+	measure 'Supplier Rejection Rate' = DIVIDE(SUM(fact_procurement[rejected_quantity]), [Received Quantity])
+		formatString: 0.00%
+		lineageTag: 79eb227a-f6aa-49e9-b048-63ca7ab1b307
+
+	column procurement_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 5b85f716-9006-4c92-9971-006da3ffdc6f
+		summarizeBy: none
+		sourceColumn: procurement_key
+
+	column source_raw_id
+		dataType: int64
+		isHidden
+		lineageTag: d6122fbd-2344-4e83-9356-63c359cd407b
+		summarizeBy: none
+		sourceColumn: source_raw_id
+
+	column purchase_order_id
+		dataType: string
+		lineageTag: f6a54355-b64c-4bea-afc7-d6d5c9d491c0
+		summarizeBy: none
+		sourceColumn: purchase_order_id
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 7a25ee82-e0fd-4fc5-8306-5cba283d6258
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column expected_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 8c5e82db-a783-4ebb-bd9f-f8cc1b17e5ba
+		summarizeBy: none
+		sourceColumn: expected_date_key
+
+	column actual_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 54fc02d0-da1f-49cc-9874-6d067d944cd6
+		summarizeBy: none
+		sourceColumn: actual_date_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: 81657736-9ecd-499c-aee0-4fb3b1c2cb74
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		lineageTag: 5182c1ac-3d9d-4615-981a-14729d107c1b
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+	column warehouse_key
+		dataType: int64
+		isHidden
+		lineageTag: 71b7dd29-5e09-49ae-9915-cbbd56c1adb3
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+	column original_stock_code
+		dataType: string
+		lineageTag: d3393f69-23b3-4150-a357-fc0fa997dbf3
+		summarizeBy: none
+		sourceColumn: original_stock_code
+
+	column supplier_rank
+		dataType: int64
+		lineageTag: f0585694-86b4-499d-925c-ddbb8c4d2ab7
+		summarizeBy: none
+		sourceColumn: supplier_rank
+
+	column order_status
+		dataType: string
+		lineageTag: 00ff3c47-edc7-4cdb-842b-7b26ca59afb6
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column ordered_quantity
+		dataType: int64
+		lineageTag: f5aefd8c-526c-45ee-9747-3437a0947d9b
+		summarizeBy: none
+		sourceColumn: ordered_quantity
+
+	column received_quantity
+		dataType: int64
+		lineageTag: 051028a6-2775-497a-a3f8-8e9589bdaacd
+		summarizeBy: none
+		sourceColumn: received_quantity
+
+	column accepted_quantity
+		dataType: int64
+		lineageTag: a78e4cae-23ce-43dd-81da-c679d214d591
+		summarizeBy: none
+		sourceColumn: accepted_quantity
+
+	column rejected_quantity
+		dataType: int64
+		lineageTag: 8485965a-1837-43cb-98a2-bb14b0c75d8b
+		summarizeBy: none
+		sourceColumn: rejected_quantity
+
+	column outstanding_quantity
+		dataType: int64
+		lineageTag: 956d45f9-8a26-455c-8302-852bc9c4a701
+		summarizeBy: none
+		sourceColumn: outstanding_quantity
+
+	column unit_cost
+		dataType: double
+		lineageTag: 07fb4bc8-dccf-48dc-9284-9bece6ff5100
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	column ordered_value
+		dataType: double
+		lineageTag: e2d360a4-5730-4e19-ace9-07ecc31c6741
+		summarizeBy: none
+		sourceColumn: ordered_value
+
+	column received_value
+		dataType: double
+		lineageTag: a695c1df-3283-4006-9164-f1d1334fdaf1
+		summarizeBy: none
+		sourceColumn: received_value
+
+	column accepted_value
+		dataType: double
+		lineageTag: d29373db-5ab3-4a65-a114-71b46cb3c8a4
+		summarizeBy: none
+		sourceColumn: accepted_value
+
+	column rejected_value
+		dataType: double
+		lineageTag: a9e6629b-9c26-4af2-9d34-372d9a9bc30e
+		summarizeBy: none
+		sourceColumn: rejected_value
+
+	column outstanding_value
+		dataType: double
+		lineageTag: 1f681178-f4c4-43a4-b5f9-346363d55635
+		summarizeBy: none
+		sourceColumn: outstanding_value
+
+	column expected_lead_time_days
+		dataType: int64
+		lineageTag: a39fdf8a-1b52-4112-b485-dcb3a628d685
+		summarizeBy: none
+		sourceColumn: expected_lead_time_days
+
+	column actual_lead_time_days
+		dataType: int64
+		lineageTag: 89cf7e12-116c-4f67-971c-0d684a836836
+		summarizeBy: none
+		sourceColumn: actual_lead_time_days
+
+	column delay_days
+		dataType: int64
+		lineageTag: ae363dbf-059b-4c7b-86eb-1b8857a85bac
+		summarizeBy: none
+		sourceColumn: delay_days
+
+	column is_on_time
+		dataType: boolean
+		lineageTag: dfcca3d7-3e3e-45ed-8500-9d7e6d35381f
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+	column rejection_rate
+		dataType: double
+		lineageTag: d8a822fc-a804-4d3f-bb2f-5d06b5909a13
+		summarizeBy: none
+		sourceColumn: rejection_rate
+
+	column fulfillment_rate
+		dataType: double
+		lineageTag: 9b591a87-d595-4434-86b2-e579792a5f0f
+		summarizeBy: none
+		sourceColumn: fulfillment_rate
+
+	column payment_terms_days
+		dataType: int64
+		lineageTag: 3ddc6d25-cccd-44df-88b1-e8f62d1f43a9
+		summarizeBy: none
+		sourceColumn: payment_terms_days
+
+	column currency
+		dataType: string
+		lineageTag: f5feddd8-52ce-4475-9f91-753df0be21b9
+		summarizeBy: none
+		sourceColumn: currency
+
+	column data_origin
+		dataType: string
+		lineageTag: 9b60cf87-a67a-4ba6-838a-335a304331f4
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition fact_procurement = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_procurement.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"procurement_key", Int64.Type}, {"source_raw_id", Int64.Type}, {"purchase_order_id", type text}, {"order_date_key", Int64.Type}, {"expected_date_key", Int64.Type}, {"actual_date_key", Int64.Type}, {"product_key", Int64.Type}, {"supplier_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"original_stock_code", type text}, {"supplier_rank", Int64.Type}, {"order_status", type text}, {"ordered_quantity", Int64.Type}, {"received_quantity", Int64.Type}, {"accepted_quantity", Int64.Type}, {"rejected_quantity", Int64.Type}, {"outstanding_quantity", Int64.Type}, {"unit_cost", type number}, {"ordered_value", type number}, {"received_value", type number}, {"accepted_value", type number}, {"rejected_value", type number}, {"outstanding_value", type number}, {"expected_lead_time_days", Int64.Type}, {"actual_lead_time_days", Int64.Type}, {"delay_days", Int64.Type}, {"is_on_time", type logical}, {"rejection_rate", type number}, {"fulfillment_rate", type number}, {"payment_terms_days", Int64.Type}, {"currency", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

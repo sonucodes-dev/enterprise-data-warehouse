@@ -1,0 +1,60 @@
+table dim_warehouse
+	lineageTag: f0f7b0e2-e6a1-45d1-acfd-402ccd224c9c
+
+	column warehouse_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 6e7b100b-0522-4ac2-9c36-1da72d143377
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 0ceee80a-fce9-4408-9afd-ec6f7b27a788
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column city
+		dataType: string
+		lineageTag: 9a26b308-32b6-4890-9c27-40116ead6d91
+		summarizeBy: none
+		sourceColumn: city
+
+	column region
+		dataType: string
+		lineageTag: 0f46b373-a3b6-4772-9e12-ec0de3307a81
+		summarizeBy: none
+		sourceColumn: region
+
+	column country_key
+		dataType: int64
+		isHidden
+		lineageTag: c31fc818-2db5-4c71-9ab5-f437dc085746
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column capacity
+		dataType: int64
+		lineageTag: 6fa95952-b83a-4fa0-b00d-63480f47323b
+		summarizeBy: none
+		sourceColumn: capacity
+
+	column data_origin
+		dataType: string
+		lineageTag: e5403286-4a96-450d-91f1-992b2d3c435c
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition dim_warehouse = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_warehouse.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"warehouse_key", Int64.Type}, {"warehouse_id", type text}, {"city", type text}, {"region", type text}, {"country_key", Int64.Type}, {"capacity", Int64.Type}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

@@ -1,0 +1,35 @@
+table dim_country
+	lineageTag: e699fda5-5577-41fb-b640-350e8714fd45
+
+	column country_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: bc98947a-7c39-4ba5-a510-722982e42fbb
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column country_name
+		dataType: string
+		lineageTag: 79fb0c68-43be-4edd-8ea5-f082b285f9e2
+		summarizeBy: none
+		sourceColumn: country_name
+
+	column is_uk
+		dataType: boolean
+		lineageTag: b2449ca0-25d2-4aff-8f60-96793a6c5b94
+		summarizeBy: none
+		sourceColumn: is_uk
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_country.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"country_key", Int64.Type}, {"country_name", type text}, {"is_uk", type logical}}, "en-GB")
+				in
+				    Typed
+

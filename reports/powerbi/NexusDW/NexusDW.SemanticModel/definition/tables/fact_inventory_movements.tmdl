@@ -1,0 +1,121 @@
+table fact_inventory_movements
+	lineageTag: d390f782-d98e-438c-9d42-b1f7463e7742
+
+	measure 'Opening Units' = SUM(fact_opening_inventory[opening_quantity])
+		formatString: #,##0
+		lineageTag: 88be619c-3818-4c4b-b3cd-a30be304e57c
+
+	measure 'Inventory Net Movement' = SUM(fact_inventory_movements[quantity_change])
+		formatString: #,##0
+		lineageTag: 71a13d5d-e96a-4c7a-8cf9-a2b47ebe04d2
+
+	measure 'Closing Units Full Period' = CALCULATE([Opening Units] + [Inventory Net Movement], REMOVEFILTERS(dim_date))
+		formatString: #,##0
+		lineageTag: aa4caa29-d1ea-4a87-b17c-6a77fb453d0e
+
+	measure 'Warehouse Capacity' = SUM(dim_warehouse[capacity])
+		formatString: #,##0
+		lineageTag: 02b1c9a9-849e-4924-8857-3ecd7fef336b
+
+	measure 'Capacity Utilization' = DIVIDE([Closing Units Full Period], [Warehouse Capacity])
+		formatString: 0.00%
+		lineageTag: be9cc60d-668c-4e97-bff0-e63d8a63945c
+
+	measure 'Inventory Movements' = COUNTROWS(fact_inventory_movements)
+		formatString: #,##0
+		lineageTag: fc6016a8-a5bd-4a48-a8c4-4d77bc46f732
+
+	measure 'Inventory Damage Value' = CALCULATE(SUMX(fact_inventory_movements, ABS(fact_inventory_movements[quantity_change]) * fact_inventory_movements[unit_cost]), fact_inventory_movements[movement_type] = "DAMAGE")
+		formatString: £#,##0.00
+		lineageTag: 7ad60c09-f839-4272-a83b-9193f63f6826
+
+	column inventory_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 4382aed7-1e8d-478c-838e-f8b5db9e8783
+		summarizeBy: none
+		sourceColumn: inventory_key
+
+	column source_raw_id
+		dataType: int64
+		isHidden
+		lineageTag: ac2483f6-fa31-4eba-8149-43ea67a86a66
+		summarizeBy: none
+		sourceColumn: source_raw_id
+
+	column movement_id
+		dataType: string
+		lineageTag: 8509a503-47a7-42f5-8d32-4ccc295f1e33
+		summarizeBy: none
+		sourceColumn: movement_id
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 83416bc4-59dd-44ec-afb0-ef608c2d4089
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: 9f9bf963-c35d-44f7-a9d8-1bf2011095ce
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column warehouse_key
+		dataType: int64
+		isHidden
+		lineageTag: eff0286d-b1df-478e-b1c3-a376861cdf2e
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+	column movement_type
+		dataType: string
+		lineageTag: 9a0c8e11-0295-45c4-a486-b4df5c3382a2
+		summarizeBy: none
+		sourceColumn: movement_type
+
+	column quantity_change
+		dataType: int64
+		lineageTag: b18b6a42-c2d4-4fcd-85fb-4a4ffc916d2d
+		summarizeBy: none
+		sourceColumn: quantity_change
+
+	column unit_cost
+		dataType: double
+		lineageTag: 70943b32-2664-4a4e-bedf-1e19c1ff19ee
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	column movement_value
+		dataType: double
+		lineageTag: 9f117961-c9f1-45fa-84f4-0275587ce7c4
+		summarizeBy: none
+		sourceColumn: movement_value
+
+	column currency
+		dataType: string
+		lineageTag: ae321c45-25f5-4df1-ac9c-07a041dec6aa
+		summarizeBy: none
+		sourceColumn: currency
+
+	column data_origin
+		dataType: string
+		lineageTag: 6ff9b2b5-3d67-403d-a0bc-72ed5182a011
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition fact_inventory_movements = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_inventory_movements.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"inventory_key", Int64.Type}, {"source_raw_id", Int64.Type}, {"movement_id", type text}, {"date_key", Int64.Type}, {"product_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"movement_type", type text}, {"quantity_change", Int64.Type}, {"unit_cost", type number}, {"movement_value", type number}, {"currency", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

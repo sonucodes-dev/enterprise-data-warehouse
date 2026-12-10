@@ -1,0 +1,675 @@
+{
+  "project": "NexusDW",
+  "design_version": "2.0.0",
+  "validated_at_utc": "2026-12-10T04:54:25.257854+00:00",
+  "status": "REVIEW_REQUIRED",
+  "counts": {
+    "pages": 7,
+    "visuals": 122,
+    "cards": 36,
+    "boundary_checks": 122,
+    "textboxes": 49,
+    "charts": 27,
+    "colored_charts": 27,
+    "sorted_charts": 22,
+    "overlap_comparisons": 1010,
+    "slicers": 9,
+    "tables": 1,
+    "bindings_preserved": 73,
+    "unchanged_tmdl_files": 28,
+    "model_tables": 25,
+    "measures": 47,
+    "business_tables": 16,
+    "automatic_date_tables": 9,
+    "schema_passed": 133,
+    "schema_unavailable": 2,
+    "no_declared_schema": 2
+  },
+  "schemas_downloaded": 10,
+  "errors": [
+    "Schema unavailable: NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\dd72e7a767d1b7eac398\\visual.json",
+    "Schema unavailable: NexusDW.Report\\definition\\report.json"
+  ],
+  "warnings": [],
+  "pages": [
+    {
+      "page": "Executive Overview",
+      "visuals": 17,
+      "types": {
+        "cardVisual": 6,
+        "textbox": 7,
+        "donutChart": 1,
+        "clusteredColumnChart": 1,
+        "lineChart": 1,
+        "clusteredBarChart": 1
+      }
+    },
+    {
+      "page": "Sales Intelligence",
+      "visuals": 19,
+      "types": {
+        "clusteredBarChart": 1,
+        "lineChart": 2,
+        "cardVisual": 6,
+        "textbox": 7,
+        "clusteredColumnChart": 1,
+        "slicer": 2
+      }
+    },
+    {
+      "page": "Procurement Intelligence",
+      "visuals": 19,
+      "types": {
+        "cardVisual": 6,
+        "textbox": 7,
+        "lineChart": 2,
+        "donutChart": 1,
+        "clusteredBarChart": 1,
+        "slicer": 2
+      }
+    },
+    {
+      "page": "Inventory Intelligence",
+      "visuals": 16,
+      "types": {
+        "clusteredColumnChart": 1,
+        "textbox": 7,
+        "lineChart": 1,
+        "slicer": 1,
+        "cardVisual": 4,
+        "clusteredBarChart": 1,
+        "donutChart": 1
+      }
+    },
+    {
+      "page": "Financial Intelligence",
+      "visuals": 17,
+      "types": {
+        "textbox": 7,
+        "clusteredColumnChart": 1,
+        "lineChart": 1,
+        "slicer": 2,
+        "cardVisual": 4,
+        "donutChart": 1,
+        "clusteredBarChart": 1
+      }
+    },
+    {
+      "page": "Logistics Intelligence",
+      "visuals": 19,
+      "types": {
+        "clusteredBarChart": 1,
+        "textbox": 7,
+        "donutChart": 1,
+        "slicer": 2,
+        "cardVisual": 6,
+        "clusteredColumnChart": 1,
+        "lineChart": 1
+      }
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "visuals": 15,
+      "types": {
+        "cardVisual": 4,
+        "clusteredBarChart": 3,
+        "textbox": 7,
+        "tableEx": 1
+      }
+    }
+  ],
+  "schema_details": [
+    {
+      "file": "NexusDW.pbip",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\page.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\0220dbfe7b4515272640\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\0ca4a05982c278aed9de\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\2e63c5bc3b70cda18780\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\5f2939bab74a58b391ae\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\6758cedd5bd491ed83c2\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\68562fd265c32484fc23\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\6bdd138dadef5becba76\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\79d2209ac2a9e3bc4250\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\7b6c5321024cd71c8e24\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\892799e38bf247a1e940\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\a96f7a2a453844206105\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\c7009ff233fca3e59932\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\c80c7c07b14dfc350622\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\cc2b2e8b75c907247100\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\d3188ff0ad79093e4477\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\f045f2dd8a2920735d02\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\0d1895bc397a1149a4f7\\visuals\\facb78099a041134c02a\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\page.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\064d1acd74e4c458870c\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\15ce8aeb8617e722bcd5\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\17530fa4d0d2f3e6144a\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\2bec3c7e8fbc1c4b51ec\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\35f03b46cec2ed15a205\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\380a4c479117cf1e0f81\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\523cd5c63f7b6c6f96c0\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\661f4311201c2fc4bd11\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\8690e16c5bec9a5ee74b\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\9617db0e172c4f652e08\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\a80957c88ce94ee57172\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\aa14d1022b89d052cc1a\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\ab8fe44449e5acd6be3a\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\b545b611f21a9ad04c91\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\b86bfd3e1d96bb0a0beb\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\ba874f7a7bb7c68db656\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\caca830b724eb5b73a6d\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\cd6100d1c12e90968d4f\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\179a430379c4334d67de\\visuals\\efee867928cdab6c21f0\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\page.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\0370b451caa6402660ab\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\1277293f4dc16627959b\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\3a8b4acdb62b0ee4ae58\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\4c97412d28cd7983250c\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\4dcc834c1d449748842c\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\4e50034e5a4a6e4c84d7\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\56d6ff41b3fcd95fd96a\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\5dfc47712455ee9770a2\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\60df95dfc9aa6151a586\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\7f79f093d9de06d48820\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\89a19341d0113cb38112\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\9cb59a2a5a628e537810\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\b1378b2f6101d6c829e0\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\cc411474c65aff8f0fc2\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\cc8c0fa47672bce284c5\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\e0ce33f9a34607ccbadd\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\ed97d01fcbff28cc887f\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\f0e6fd149bc134bd6c7b\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3795d7b6fd988c0c5ff7\\visuals\\f7301ea7f2813a9a37a2\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\page.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\046027145d0ca7860d4a\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\0e2641f3c71fd1331709\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\1a08618d6ed1832bfcab\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\20ff532c439be9361059\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\3ae83cc916a51752acc2\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\48debe1793e9ac04b3a2\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\4c51435f7d0257f40642\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\4d5810adc1a46d8a193a\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\5d40207852b2286d1dc4\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\680b45c4dbfa5d6010aa\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\787e369734f45032945d\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\c9bdcac41978cd664ddf\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\dc3b1b20377282b6002b\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\e3550034bd178f15be1c\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\e3b75b4e6c58c170edbb\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\3c0876d43a3ab181b8fa\\visuals\\f020eb8315aae8500a36\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\page.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\02f7f724db26dd36c5b4\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\0494d2ccef9bb191f7fc\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\07049c505ee5a738e73c\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\1266fdc61c0a678eca92\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\1b0a750b7d7cb3b7bf8b\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\38a6b9be8a94dbf72a60\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\44722883d59aa2c08de4\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\4c6c8a6c1cd7e4eb0004\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\69ec180adf3931d3579b\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\6df247a693d26a6d8424\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\8461116a196ef8057b3f\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\8715dff30d0abdc24d19\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\a48bf6e9988e86361bb1\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\bbe70dd7d9e75604cc56\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\bd6f3f6a83b67a38c47f\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\cb40cd1207bb2afef1dc\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\47be4e2d089182523143\\visuals\\f5834388e0166b6943c4\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\page.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\0bd0747754c182a2e590\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\18f2da24203d4bed73a0\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\1be779202c555f1980fd\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\423e7a3eb3354e10d15e\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\43f21fa4674b2f9e204e\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\50ac70697c41c5917c9a\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\613794f153612a5cb763\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\688814899722b6c25201\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\7e6f92dfa311042a4650\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\9535d312f941f15d1b72\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\9547a6a9f8c6f843b8e0\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\9ba171e236e4b49a4c4f\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\a29c68363f078c8704bf\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\a4c707d12d5e6fc3b756\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\b590fe5ce0532b24c62a\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\d11b22b8090f9ef18fda\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\df3611605a2cbaf72af2\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\e66ad7e8dc4d4e789faf\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\b0bbb60e6fb3f70bbfd6\\visuals\\f7e626fb390f0df625fe\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\page.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\00ddc915b009c47c3960\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\297faefeb9c2b10d799d\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\2ab3a2a038671ca34592\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\2e9345fde1d6668e9079\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\3137c1fb1139e7696c87\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\53fff1e3f74aec92f525\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\66b6db13623db62f160b\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\6df6b4461f3b9c6a1cdd\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\77954e5d12af2a601c8c\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\7a2b576073a016f366a3\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\7a4dce200a9639458bff\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\9706c1bc3e646120083c\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\dd72e7a767d1b7eac398\\visual.json",
+      "status": "UNAVAILABLE",
+      "error": "404 Client Error: Not Found for url: https://raw.githubusercontent.com/microsoft/json-schemas/main/fabric/item/report/definition/visualContainer/2.15.0/schema.json"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\e11801ff98bc95ba2ed8\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\eee31f7be09d6613a4ed\\visual.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\pages\\pages.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\report.json",
+      "status": "UNAVAILABLE",
+      "error": "404 Client Error: Not Found for url: https://raw.githubusercontent.com/microsoft/json-schemas/main/fabric/item/report/definition/report/3.4.0/schema.json"
+    },
+    {
+      "file": "NexusDW.Report\\definition\\version.json",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\definition.pbir",
+      "status": "PASSED"
+    },
+    {
+      "file": "NexusDW.Report\\StaticResources\\RegisteredResources\\NexusDW-Dark.json",
+      "status": "NO_DECLARED_SCHEMA"
+    },
+    {
+      "file": "NexusDW.Report\\StaticResources\\RegisteredResources\\NexusDW-Premium-V2.json",
+      "status": "NO_DECLARED_SCHEMA"
+    },
+    {
+      "file": "NexusDW.SemanticModel\\definition.pbism",
+      "status": "PASSED"
+    }
+  ],
+  "desktop_runtime_verified": false,
+  "slicer_interactions_verified": false
+}

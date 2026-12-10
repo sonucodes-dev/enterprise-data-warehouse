@@ -1,0 +1,210 @@
+{
+  "name": "NexusDW Premium",
+  "version": "2.0.0",
+  "colors": {
+    "canvas": "#080D17",
+    "surface": "#0D1523",
+    "visual": "#111B2B",
+    "elevated": "#192639",
+    "border": "#26364A",
+    "gridline": "#334155",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#B8C5D6",
+    "text_muted": "#94A3B8",
+    "sky": "#38BDF8",
+    "teal": "#2DD4BF",
+    "indigo": "#818CF8",
+    "violet": "#A78BFA",
+    "emerald": "#34D399",
+    "amber": "#FBBF24",
+    "rose": "#FB7185",
+    "orange": "#FB923C",
+    "blue": "#60A5FA",
+    "orchid": "#C084FC",
+    "cyan": "#22D3EE",
+    "slate": "#64748B"
+  },
+  "pages": {
+    "Executive Overview": {
+      "accent": "#38BDF8",
+      "title": "Executive Intelligence",
+      "subtitle": "Unified business and operational performance",
+      "origin": "Historical retail and simulated operations",
+      "number": "01"
+    },
+    "Sales Intelligence": {
+      "accent": "#818CF8",
+      "title": "Sales Intelligence",
+      "subtitle": "Commercial performance and customer analytics",
+      "origin": "Historical retail data",
+      "number": "02"
+    },
+    "Inventory Intelligence": {
+      "accent": "#2DD4BF",
+      "title": "Inventory Intelligence",
+      "subtitle": "Stock movement, warehouse capacity and inventory health",
+      "origin": "Simulated operational data",
+      "number": "03"
+    },
+    "Logistics Intelligence": {
+      "accent": "#60A5FA",
+      "title": "Logistics Intelligence",
+      "subtitle": "Delivery reliability and transportation performance",
+      "origin": "Simulated operational data",
+      "number": "04"
+    },
+    "Financial Intelligence": {
+      "accent": "#FB923C",
+      "title": "Financial Intelligence",
+      "subtitle": "Operating expenses and simulated financial activity",
+      "origin": "Simulated ledger - not business profit",
+      "number": "05"
+    },
+    "Procurement Intelligence": {
+      "accent": "#C084FC",
+      "title": "Procurement Intelligence",
+      "subtitle": "Supplier performance and purchase order fulfillment",
+      "origin": "Simulated operational data",
+      "number": "06"
+    },
+    "Data Quality and Engineering": {
+      "accent": "#A78BFA",
+      "title": "Engineering Observability",
+      "subtitle": "Data reliability, validation and warehouse performance",
+      "origin": "Measured local engineering results",
+      "number": "07"
+    }
+  },
+  "measure_colors": {
+    "Gross Sales": "#38BDF8",
+    "Net Merchandise Sales": "#A78BFA",
+    "Net Transaction Value": "#38BDF8",
+    "Merchandise Cancellations": "#FB7185",
+    "Sales Orders": "#818CF8",
+    "Known Customers": "#2DD4BF",
+    "Units Sold": "#60A5FA",
+    "Average Order Value": "#38BDF8",
+    "Cancellation Value Rate": "#FB7185",
+    "Previous Month Sales": "#64748B",
+    "Monthly Sales Growth": "#38BDF8",
+    "Opening Units": "#64748B",
+    "Closing Units Full Period": "#2DD4BF",
+    "Capacity Utilization": "#2DD4BF",
+    "Warehouse Capacity": "#64748B",
+    "Inventory Movements": "#A78BFA",
+    "Inventory Net Movement": "#38BDF8",
+    "Inventory Damage Value": "#FB7185",
+    "Completed Shipments": "#60A5FA",
+    "On Time Shipments": "#34D399",
+    "Late Shipments": "#FB7185",
+    "On Time Delivery Rate": "#2DD4BF",
+    "Total Shipping Cost": "#60A5FA",
+    "Average Shipping Cost": "#FB923C",
+    "Average Delivery Hours": "#FBBF24",
+    "Shipped Units": "#818CF8",
+    "Simulated Expenses": "#FB923C",
+    "Simulated Other Income": "#34D399",
+    "Net Ledger Amount": "#64748B",
+    "Financial Transactions": "#818CF8",
+    "Average Expense": "#FB923C",
+    "Purchase Orders": "#C084FC",
+    "Ordered Value": "#60A5FA",
+    "Accepted Value": "#34D399",
+    "Outstanding Value": "#FBBF24",
+    "Ordered Quantity": "#60A5FA",
+    "Active Ordered Quantity": "#38BDF8",
+    "Received Quantity": "#34D399",
+    "Fulfillment Rate": "#2DD4BF",
+    "Supplier Rejection Rate": "#FB7185",
+    "Passed dbt Tests": "#34D399",
+    "Verified Export Files": "#34D399",
+    "Cross Format Comparisons": "#38BDF8",
+    "Benchmark Scenarios": "#A78BFA",
+    "Gold Median Time": "#A78BFA",
+    "Mart Median Time": "#22D3EE",
+    "Observed Speedup": "#22D3EE"
+  },
+  "category_colors": {
+    "sla_status": {
+      "ON_TIME": "#34D399",
+      "LATE": "#FB7185"
+    },
+    "order_status": {
+      "RECEIVED": "#34D399",
+      "PARTIALLY_RECEIVED": "#38BDF8",
+      "PENDING": "#FBBF24",
+      "CANCELLED": "#FB7185"
+    },
+    "movement_type": {
+      "SALE": "#38BDF8",
+      "RECEIPT": "#34D399",
+      "RETURN": "#FBBF24",
+      "DAMAGE": "#FB7185",
+      "ADJUSTMENT": "#A78BFA"
+    },
+    "transport_mode": {
+      "Air": "#A78BFA",
+      "Road": "#60A5FA",
+      "Sea": "#2DD4BF"
+    },
+    "department": {
+      "Operations": "#60A5FA",
+      "Marketing": "#A78BFA",
+      "Logistics": "#2DD4BF",
+      "Finance": "#38BDF8",
+      "Administration": "#FBBF24"
+    },
+    "transaction_type": {
+      "WAREHOUSE_EXPENSE": "#FB923C",
+      "MARKETING_EXPENSE": "#A78BFA",
+      "INVENTORY_LOSS": "#FB7185",
+      "ADMIN_EXPENSE": "#FBBF24",
+      "SHIPPING_EXPENSE": "#60A5FA",
+      "PAYMENT_PROCESSING_FEE": "#2DD4BF",
+      "OTHER_INCOME": "#34D399"
+    },
+    "warehouse_id": {
+      "WH001": "#38BDF8",
+      "WH002": "#2DD4BF",
+      "WH003": "#A78BFA",
+      "WH004": "#60A5FA",
+      "WH005": "#C084FC"
+    }
+  },
+  "layout": {
+    "width": 1600,
+    "height": 900,
+    "margin": 24,
+    "gap": 16,
+    "header_height": 72,
+    "footer_height": 26,
+    "card_height": 112,
+    "card_radius": 10,
+    "visual_radius": 12
+  },
+  "typography": {
+    "family": "Segoe UI",
+    "heading_family": "Segoe UI Semibold",
+    "page_title": 28,
+    "page_subtitle": 12,
+    "kpi_value": 32,
+    "kpi_label": 13,
+    "chart_title": 15,
+    "axis_label": 11,
+    "legend": 11,
+    "footnote": 10
+  },
+  "formatting": {
+    "integer": "#,##0",
+    "decimal": "#,##0.00",
+    "percentage": "0.00%",
+    "currency": "GBP",
+    "currency_decimals": 2,
+    "exact_kpi_counts": true
+  },
+  "reporting_period": {
+    "start": "2009-12-01",
+    "end": "2011-12-09",
+    "partial_final_month": true
+  }
+}

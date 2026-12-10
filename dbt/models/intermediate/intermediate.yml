@@ -1,0 +1,88 @@
+version: 2
+models:
+- name: int_retail_enriched
+  description: Int Retail Enriched
+  columns:
+  - name: sales_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - real
+- name: int_inventory_enriched
+  description: Int Inventory Enriched
+  columns:
+  - name: inventory_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: int_shipments_enriched
+  description: Int Shipments Enriched
+  columns:
+  - name: shipment_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: int_finance_enriched
+  description: Int Finance Enriched
+  columns:
+  - name: finance_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: int_procurement_enriched
+  description: Int Procurement Enriched
+  columns:
+  - name: procurement_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: int_inventory_balance
+  description: Int Inventory Balance
+  columns:
+  - name: warehouse_key
+    data_tests:
+    - not_null
+  - name: product_key
+    data_tests:
+    - not_null
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic

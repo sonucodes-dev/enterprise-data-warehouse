@@ -1,0 +1,117 @@
+{
+  "design_version": "2.0.0",
+  "slicers_configured": 9,
+  "dropdown_mode_configured": 9,
+  "affected_pages": 5,
+  "analytical_charts_resized": 20,
+  "total_visuals_preserved": 122,
+  "filter_height_before": 100,
+  "filter_height_after": 72,
+  "space_reclaimed_px": 28,
+  "visual_overlaps": 0,
+  "original_filter_bindings_preserved": true,
+  "unknown_values_removed": false,
+  "desktop_interaction_verified": false,
+  "backup": "D:\\Projects\\enterprise-data-warehouse\\data\\processed\\powerbi_backups\\before_slicer_v2_20261210_101734",
+  "details": [
+    {
+      "page": "Sales Intelligence",
+      "visual_id": "ab8fe44449e5acd6be3a",
+      "label": "Country",
+      "table": "dim_country",
+      "column": "country_name",
+      "accent": "#818CF8",
+      "mode": "Dropdown",
+      "height": 72,
+      "original_binding_preserved": true
+    },
+    {
+      "page": "Sales Intelligence",
+      "visual_id": "b86bfd3e1d96bb0a0beb",
+      "label": "Reporting month",
+      "table": "dim_date",
+      "column": "year_month",
+      "accent": "#818CF8",
+      "mode": "Dropdown",
+      "height": 72,
+      "original_binding_preserved": true
+    },
+    {
+      "page": "Procurement Intelligence",
+      "visual_id": "cc411474c65aff8f0fc2",
+      "label": "Reporting month",
+      "table": "dim_date",
+      "column": "year_month",
+      "accent": "#C084FC",
+      "mode": "Dropdown",
+      "height": 72,
+      "original_binding_preserved": true
+    },
+    {
+      "page": "Procurement Intelligence",
+      "visual_id": "ed97d01fcbff28cc887f",
+      "label": "Supplier",
+      "table": "dim_supplier",
+      "column": "supplier_name",
+      "accent": "#C084FC",
+      "mode": "Dropdown",
+      "height": 72,
+      "original_binding_preserved": true
+    },
+    {
+      "page": "Inventory Intelligence",
+      "visual_id": "48debe1793e9ac04b3a2",
+      "label": "Warehouse",
+      "table": "dim_warehouse",
+      "column": "warehouse_id",
+      "accent": "#2DD4BF",
+      "mode": "Dropdown",
+      "height": 72,
+      "original_binding_preserved": true
+    },
+    {
+      "page": "Financial Intelligence",
+      "visual_id": "1b0a750b7d7cb3b7bf8b",
+      "label": "Department",
+      "table": "dim_finance_account",
+      "column": "department",
+      "accent": "#FB923C",
+      "mode": "Dropdown",
+      "height": 72,
+      "original_binding_preserved": true
+    },
+    {
+      "page": "Financial Intelligence",
+      "visual_id": "69ec180adf3931d3579b",
+      "label": "Reporting month",
+      "table": "dim_date",
+      "column": "year_month",
+      "accent": "#FB923C",
+      "mode": "Dropdown",
+      "height": 72,
+      "original_binding_preserved": true
+    },
+    {
+      "page": "Logistics Intelligence",
+      "visual_id": "423e7a3eb3354e10d15e",
+      "label": "Carrier",
+      "table": "dim_carrier",
+      "column": "carrier_name",
+      "accent": "#60A5FA",
+      "mode": "Dropdown",
+      "height": 72,
+      "original_binding_preserved": true
+    },
+    {
+      "page": "Logistics Intelligence",
+      "visual_id": "9535d312f941f15d1b72",
+      "label": "Reporting month",
+      "table": "dim_date",
+      "column": "year_month",
+      "accent": "#60A5FA",
+      "mode": "Dropdown",
+      "height": 72,
+      "original_binding_preserved": true
+    }
+  ]
+}

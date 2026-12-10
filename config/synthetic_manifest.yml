@@ -1,0 +1,190 @@
+manifest_version: 1
+data_origin: synthetic
+datasets:
+  inventory:
+    file_path: data/raw/synthetic/inventory.csv
+    target_table: bronze.raw_inventory
+    expected_records: 200000
+    file_size_bytes: 13290955
+    sha256: af37adc13ab063cfa58890ebdc6c3505514fe7cce5c66b42ac36b13138248627
+    columns:
+    - movement_id
+    - stock_code
+    - warehouse_id
+    - movement_date
+    - movement_type
+    - quantity_change
+    - unit_cost
+    - currency
+    - data_origin
+    data_origin: synthetic
+  shipments:
+    file_path: data/raw/synthetic/shipments.csv
+    target_table: bronze.raw_shipments
+    expected_records: 150000
+    file_size_bytes: 26401358
+    sha256: 68a9e122948a90583aa047ead293e5cc931e93e9317a9a6bfd667b19446203dd
+    columns:
+    - event_id
+    - shipment_id
+    - invoice_no
+    - customer_id
+    - warehouse_id
+    - carrier_id
+    - destination_country
+    - event_sequence
+    - event_type
+    - event_timestamp
+    - total_units
+    - package_count
+    - weight_per_package_kg
+    - total_weight_kg
+    - shipping_cost_gbp
+    - promised_delivery_at
+    - delivery_duration_hours
+    - delay_hours
+    - is_on_time
+    - sla_status
+    - currency
+    - data_origin
+    data_origin: synthetic
+  finance:
+    file_path: data/raw/synthetic/finance.csv
+    target_table: bronze.raw_finance
+    expected_records: 100000
+    file_size_bytes: 11468531
+    sha256: 274d4ceddd912c205c4295181b1342a3db2ba6cf2a327019950322d08509180e
+    columns:
+    - transaction_id
+    - transaction_date
+    - transaction_type
+    - account_code
+    - department
+    - account_type
+    - warehouse_id
+    - reference_type
+    - reference_id
+    - amount
+    - signed_amount
+    - currency
+    - data_origin
+    data_origin: synthetic
+  procurement:
+    file_path: data/raw/synthetic/procurement.csv
+    target_table: bronze.raw_procurement
+    expected_records: 50000
+    file_size_bytes: 8481941
+    sha256: 542d49a7d16e89e9d551236249deadfa24eb2197995ee4ed8c536d1e142fd513
+    columns:
+    - purchase_order_id
+    - stock_code
+    - supplier_id
+    - warehouse_id
+    - supplier_rank
+    - order_status
+    - order_date
+    - expected_delivery_date
+    - actual_delivery_date
+    - expected_lead_time_days
+    - actual_lead_time_days
+    - delay_days
+    - is_on_time
+    - ordered_quantity
+    - received_quantity
+    - rejected_quantity
+    - accepted_quantity
+    - outstanding_quantity
+    - rejection_rate
+    - fulfillment_rate
+    - unit_cost
+    - ordered_value
+    - received_value
+    - rejected_value
+    - accepted_value
+    - outstanding_value
+    - currency
+    - payment_terms_days
+    - data_origin
+    data_origin: synthetic
+  opening_inventory:
+    file_path: data/raw/synthetic/opening_inventory.csv
+    target_table: bronze.raw_opening_inventory
+    expected_records: 18500
+    file_size_bytes: 690444
+    sha256: d9d8693bab4a2189fce2dfb5343bd40fb823169831d1da510c5ab4bfa9de02a4
+    columns:
+    - warehouse_id
+    - stock_code
+    - opening_quantity
+    - snapshot_date
+    - data_origin
+    data_origin: synthetic
+  warehouses:
+    file_path: data/raw/synthetic/warehouses.csv
+    target_table: bronze.raw_warehouses
+    expected_records: 5
+    file_size_bytes: 346
+    sha256: 14d5669c462b1340be9d86c48878b0392c5504c58fa5c6f06d16d00bd5b5d8b1
+    columns:
+    - warehouse_id
+    - city
+    - region
+    - capacity
+    - country
+    - data_origin
+    data_origin: synthetic
+  suppliers:
+    file_path: data/raw/synthetic/suppliers.csv
+    target_table: bronze.raw_suppliers
+    expected_records: 100
+    file_size_bytes: 5461
+    sha256: 24015cec71b4e1d36fc1f9e98cb4f35d487f2236f086321088aa2838dc741632
+    columns:
+    - supplier_id
+    - supplier_name
+    - country
+    - lead_time_days
+    - reliability_score
+    - data_origin
+    data_origin: synthetic
+  carriers:
+    file_path: data/raw/synthetic/carriers.csv
+    target_table: bronze.raw_carriers
+    expected_records: 10
+    file_size_bytes: 709
+    sha256: 35ce428ab607a7488165db7abb5f386f74d63238eae8d7818399dda6bf739423
+    columns:
+    - carrier_id
+    - carrier_name
+    - service_type
+    - transport_mode
+    - reliability_score
+    - data_origin
+    data_origin: synthetic
+  finance_accounts:
+    file_path: data/raw/synthetic/finance_accounts.csv
+    target_table: bronze.raw_finance_accounts
+    expected_records: 7
+    file_size_bytes: 425
+    sha256: 3d569a49333ed4ea0e9373892102f641ed1c28233a1a038bf74f75327f9e1f9a
+    columns:
+    - transaction_type
+    - account_code
+    - department
+    - account_type
+    - data_origin
+    data_origin: synthetic
+  product_suppliers:
+    file_path: data/raw/synthetic/product_suppliers.csv
+    target_table: bronze.raw_product_suppliers
+    expected_records: 10551
+    file_size_bytes: 375967
+    sha256: 53cc2f845b9e925a4258d98247bf6ae75af378274ec508a1e17e06b34180b72c
+    columns:
+    - stock_code
+    - supplier_id
+    - supplier_rank
+    - is_primary_supplier
+    - lead_time_days
+    - data_origin
+    data_origin: synthetic

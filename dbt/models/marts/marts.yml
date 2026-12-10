@@ -1,0 +1,236 @@
+version: 2
+models:
+- name: mart_sales_daily
+  description: 'Mart Sales Daily. Grain: full_date'
+  columns:
+  - name: full_date
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - real
+- name: mart_sales_monthly
+  description: 'Mart Sales Monthly. Grain: year_month'
+  columns:
+  - name: year_month
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - real
+- name: mart_sales_product
+  description: 'Mart Sales Product. Grain: product_key'
+  columns:
+  - name: product_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - real
+- name: mart_sales_country
+  description: 'Mart Sales Country. Grain: country_key'
+  columns:
+  - name: country_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - real
+- name: mart_inventory_stock
+  description: 'Mart Inventory Stock. Grain: warehouse_key, product_key'
+  columns:
+  - name: warehouse_key
+    data_tests:
+    - not_null
+  - name: product_key
+    data_tests:
+    - not_null
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_inventory_warehouse
+  description: 'Mart Inventory Warehouse. Grain: warehouse_key'
+  columns:
+  - name: warehouse_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_inventory_monthly
+  description: 'Mart Inventory Monthly. Grain: year_month, warehouse_key'
+  columns:
+  - name: year_month
+    data_tests:
+    - not_null
+  - name: warehouse_key
+    data_tests:
+    - not_null
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_logistics_monthly
+  description: 'Mart Logistics Monthly. Grain: year_month'
+  columns:
+  - name: year_month
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_logistics_carrier
+  description: 'Mart Logistics Carrier. Grain: carrier_key'
+  columns:
+  - name: carrier_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_logistics_country
+  description: 'Mart Logistics Country. Grain: country_key'
+  columns:
+  - name: country_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_finance_monthly
+  description: 'Mart Finance Monthly. Grain: year_month'
+  columns:
+  - name: year_month
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_finance_department
+  description: 'Mart Finance Department. Grain: department, transaction_type, account_type'
+  columns:
+  - name: department
+    data_tests:
+    - not_null
+  - name: transaction_type
+    data_tests:
+    - not_null
+  - name: account_type
+    data_tests:
+    - not_null
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_procurement_monthly
+  description: 'Mart Procurement Monthly. Grain: year_month'
+  columns:
+  - name: year_month
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_procurement_supplier
+  description: 'Mart Procurement Supplier. Grain: supplier_key'
+  columns:
+  - name: supplier_key
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_procurement_status
+  description: 'Mart Procurement Status. Grain: order_status'
+  columns:
+  - name: order_status
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - synthetic
+- name: mart_executive_kpis
+  description: 'Mart Executive Kpis. Grain: metric_name'
+  columns:
+  - name: metric_name
+    data_tests:
+    - not_null
+    - unique
+  - name: data_origin
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - real
+          - synthetic

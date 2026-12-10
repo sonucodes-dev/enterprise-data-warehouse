@@ -1,0 +1,12 @@
+{
+  "postgresql_version": "18.7",
+  "repetitions": 5,
+  "warmup_runs_per_variant": 1,
+  "cache_condition": "warm",
+  "jit_enabled": false,
+  "timing_method": "EXPLAIN ANALYZE",
+  "comparison": "Gold aggregation versus precomputed mart",
+  "results_verified": true,
+  "includes_network_transfer": false,
+  "includes_mart_refresh_cost": false
+}

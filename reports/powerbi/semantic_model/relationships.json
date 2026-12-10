@@ -1,0 +1,227 @@
+[
+  {
+    "from_table": "fact_retail_sales",
+    "from_column": "date_key",
+    "to_table": "dim_date",
+    "to_column": "date_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_retail_sales",
+    "from_column": "product_key",
+    "to_table": "dim_product",
+    "to_column": "product_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_retail_sales",
+    "from_column": "customer_key",
+    "to_table": "dim_customer",
+    "to_column": "customer_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_retail_sales",
+    "from_column": "country_key",
+    "to_table": "dim_country",
+    "to_column": "country_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_inventory_movements",
+    "from_column": "date_key",
+    "to_table": "dim_date",
+    "to_column": "date_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_inventory_movements",
+    "from_column": "product_key",
+    "to_table": "dim_product",
+    "to_column": "product_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_inventory_movements",
+    "from_column": "warehouse_key",
+    "to_table": "dim_warehouse",
+    "to_column": "warehouse_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_shipments",
+    "from_column": "delivered_date_key",
+    "to_table": "dim_date",
+    "to_column": "date_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_shipments",
+    "from_column": "customer_key",
+    "to_table": "dim_customer",
+    "to_column": "customer_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_shipments",
+    "from_column": "warehouse_key",
+    "to_table": "dim_warehouse",
+    "to_column": "warehouse_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_shipments",
+    "from_column": "carrier_key",
+    "to_table": "dim_carrier",
+    "to_column": "carrier_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_shipments",
+    "from_column": "country_key",
+    "to_table": "dim_country",
+    "to_column": "country_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_finance",
+    "from_column": "date_key",
+    "to_table": "dim_date",
+    "to_column": "date_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_finance",
+    "from_column": "finance_account_key",
+    "to_table": "dim_finance_account",
+    "to_column": "finance_account_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_finance",
+    "from_column": "warehouse_key",
+    "to_table": "dim_warehouse",
+    "to_column": "warehouse_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_procurement",
+    "from_column": "order_date_key",
+    "to_table": "dim_date",
+    "to_column": "date_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_procurement",
+    "from_column": "product_key",
+    "to_table": "dim_product",
+    "to_column": "product_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_procurement",
+    "from_column": "supplier_key",
+    "to_table": "dim_supplier",
+    "to_column": "supplier_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_procurement",
+    "from_column": "warehouse_key",
+    "to_table": "dim_warehouse",
+    "to_column": "warehouse_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_opening_inventory",
+    "from_column": "date_key",
+    "to_table": "dim_date",
+    "to_column": "date_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_opening_inventory",
+    "from_column": "product_key",
+    "to_table": "dim_product",
+    "to_column": "product_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_opening_inventory",
+    "from_column": "warehouse_key",
+    "to_table": "dim_warehouse",
+    "to_column": "warehouse_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": true
+  },
+  {
+    "from_table": "fact_shipments",
+    "from_column": "created_date_key",
+    "to_table": "dim_date",
+    "to_column": "date_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": false
+  },
+  {
+    "from_table": "fact_procurement",
+    "from_column": "expected_date_key",
+    "to_table": "dim_date",
+    "to_column": "date_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": false
+  },
+  {
+    "from_table": "fact_procurement",
+    "from_column": "actual_date_key",
+    "to_table": "dim_date",
+    "to_column": "date_key",
+    "cardinality": "many_to_one",
+    "cross_filter": "single",
+    "active": false
+  }
+]

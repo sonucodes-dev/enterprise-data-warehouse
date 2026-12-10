@@ -1,0 +1,556 @@
+{
+  "design_version": "2.0.0",
+  "charts_styled": 27,
+  "measure_series_configured": 30,
+  "category_color_assignments": 47,
+  "slicers_styled": 9,
+  "tables_styled": 1,
+  "visual_types": {
+    "cardVisual": 36,
+    "donutChart": 5,
+    "clusteredColumnChart": 5,
+    "lineChart": 8,
+    "clusteredBarChart": 9,
+    "slicer": 9,
+    "tableEx": 1
+  },
+  "backup": "D:\\Projects\\enterprise-data-warehouse\\data\\processed\\powerbi_backups\\before_chart_v2_20261210_101301",
+  "desktop_rendering_verified": false,
+  "details": [
+    {
+      "page": "Executive Overview",
+      "visual_id": "2e63c5bc3b70cda18780",
+      "visual_type": "donutChart",
+      "series": [
+        {
+          "measure": "Completed Shipments",
+          "color": "#60A5FA"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "LATE",
+          "color": "#FB7185"
+        },
+        {
+          "category": "ON_TIME",
+          "color": "#34D399"
+        }
+      ]
+    },
+    {
+      "page": "Executive Overview",
+      "visual_id": "68562fd265c32484fc23",
+      "visual_type": "clusteredColumnChart",
+      "series": [
+        {
+          "measure": "Purchase Orders",
+          "color": "#C084FC"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "CANCELLED",
+          "color": "#FB7185"
+        },
+        {
+          "category": "PARTIALLY_RECEIVED",
+          "color": "#38BDF8"
+        },
+        {
+          "category": "PENDING",
+          "color": "#FBBF24"
+        },
+        {
+          "category": "RECEIVED",
+          "color": "#34D399"
+        }
+      ]
+    },
+    {
+      "page": "Executive Overview",
+      "visual_id": "79d2209ac2a9e3bc4250",
+      "visual_type": "lineChart",
+      "series": [
+        {
+          "measure": "Gross Sales",
+          "color": "#38BDF8"
+        },
+        {
+          "measure": "Net Merchandise Sales",
+          "color": "#A78BFA"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Executive Overview",
+      "visual_id": "cc2b2e8b75c907247100",
+      "visual_type": "clusteredBarChart",
+      "series": [
+        {
+          "measure": "Closing Units Full Period",
+          "color": "#2DD4BF"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "WH001",
+          "color": "#38BDF8"
+        },
+        {
+          "category": "WH002",
+          "color": "#2DD4BF"
+        },
+        {
+          "category": "WH003",
+          "color": "#A78BFA"
+        },
+        {
+          "category": "WH004",
+          "color": "#60A5FA"
+        },
+        {
+          "category": "WH005",
+          "color": "#C084FC"
+        }
+      ]
+    },
+    {
+      "page": "Sales Intelligence",
+      "visual_id": "064d1acd74e4c458870c",
+      "visual_type": "clusteredBarChart",
+      "series": [
+        {
+          "measure": "Gross Sales",
+          "color": "#38BDF8"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Sales Intelligence",
+      "visual_id": "15ce8aeb8617e722bcd5",
+      "visual_type": "lineChart",
+      "series": [
+        {
+          "measure": "Gross Sales",
+          "color": "#38BDF8"
+        },
+        {
+          "measure": "Net Merchandise Sales",
+          "color": "#A78BFA"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Sales Intelligence",
+      "visual_id": "aa14d1022b89d052cc1a",
+      "visual_type": "clusteredColumnChart",
+      "series": [
+        {
+          "measure": "Sales Orders",
+          "color": "#818CF8"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Sales Intelligence",
+      "visual_id": "caca830b724eb5b73a6d",
+      "visual_type": "lineChart",
+      "series": [
+        {
+          "measure": "Merchandise Cancellations",
+          "color": "#FB7185"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Procurement Intelligence",
+      "visual_id": "4e50034e5a4a6e4c84d7",
+      "visual_type": "lineChart",
+      "series": [
+        {
+          "measure": "Fulfillment Rate",
+          "color": "#2DD4BF"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Procurement Intelligence",
+      "visual_id": "5dfc47712455ee9770a2",
+      "visual_type": "donutChart",
+      "series": [
+        {
+          "measure": "Purchase Orders",
+          "color": "#C084FC"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "CANCELLED",
+          "color": "#FB7185"
+        },
+        {
+          "category": "PARTIALLY_RECEIVED",
+          "color": "#38BDF8"
+        },
+        {
+          "category": "PENDING",
+          "color": "#FBBF24"
+        },
+        {
+          "category": "RECEIVED",
+          "color": "#34D399"
+        }
+      ]
+    },
+    {
+      "page": "Procurement Intelligence",
+      "visual_id": "89a19341d0113cb38112",
+      "visual_type": "clusteredBarChart",
+      "series": [
+        {
+          "measure": "Outstanding Value",
+          "color": "#FBBF24"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "WH001",
+          "color": "#38BDF8"
+        },
+        {
+          "category": "WH002",
+          "color": "#2DD4BF"
+        },
+        {
+          "category": "WH003",
+          "color": "#A78BFA"
+        },
+        {
+          "category": "WH004",
+          "color": "#60A5FA"
+        },
+        {
+          "category": "WH005",
+          "color": "#C084FC"
+        }
+      ]
+    },
+    {
+      "page": "Procurement Intelligence",
+      "visual_id": "9cb59a2a5a628e537810",
+      "visual_type": "lineChart",
+      "series": [
+        {
+          "measure": "Ordered Value",
+          "color": "#60A5FA"
+        },
+        {
+          "measure": "Accepted Value",
+          "color": "#34D399"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Inventory Intelligence",
+      "visual_id": "046027145d0ca7860d4a",
+      "visual_type": "clusteredColumnChart",
+      "series": [
+        {
+          "measure": "Inventory Damage Value",
+          "color": "#FB7185"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Inventory Intelligence",
+      "visual_id": "3ae83cc916a51752acc2",
+      "visual_type": "lineChart",
+      "series": [
+        {
+          "measure": "Inventory Net Movement",
+          "color": "#38BDF8"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Inventory Intelligence",
+      "visual_id": "680b45c4dbfa5d6010aa",
+      "visual_type": "clusteredBarChart",
+      "series": [
+        {
+          "measure": "Closing Units Full Period",
+          "color": "#2DD4BF"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "WH001",
+          "color": "#38BDF8"
+        },
+        {
+          "category": "WH002",
+          "color": "#2DD4BF"
+        },
+        {
+          "category": "WH003",
+          "color": "#A78BFA"
+        },
+        {
+          "category": "WH004",
+          "color": "#60A5FA"
+        },
+        {
+          "category": "WH005",
+          "color": "#C084FC"
+        }
+      ]
+    },
+    {
+      "page": "Inventory Intelligence",
+      "visual_id": "e3550034bd178f15be1c",
+      "visual_type": "donutChart",
+      "series": [
+        {
+          "measure": "Inventory Movements",
+          "color": "#A78BFA"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "ADJUSTMENT",
+          "color": "#A78BFA"
+        },
+        {
+          "category": "DAMAGE",
+          "color": "#FB7185"
+        },
+        {
+          "category": "RECEIPT",
+          "color": "#34D399"
+        },
+        {
+          "category": "RETURN",
+          "color": "#FBBF24"
+        },
+        {
+          "category": "SALE",
+          "color": "#38BDF8"
+        }
+      ]
+    },
+    {
+      "page": "Financial Intelligence",
+      "visual_id": "07049c505ee5a738e73c",
+      "visual_type": "clusteredColumnChart",
+      "series": [
+        {
+          "measure": "Simulated Other Income",
+          "color": "#34D399"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Financial Intelligence",
+      "visual_id": "1266fdc61c0a678eca92",
+      "visual_type": "lineChart",
+      "series": [
+        {
+          "measure": "Simulated Expenses",
+          "color": "#FB923C"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Financial Intelligence",
+      "visual_id": "6df247a693d26a6d8424",
+      "visual_type": "donutChart",
+      "series": [
+        {
+          "measure": "Simulated Expenses",
+          "color": "#FB923C"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "Administration",
+          "color": "#FBBF24"
+        },
+        {
+          "category": "Finance",
+          "color": "#38BDF8"
+        },
+        {
+          "category": "Logistics",
+          "color": "#2DD4BF"
+        },
+        {
+          "category": "Marketing",
+          "color": "#A78BFA"
+        },
+        {
+          "category": "Operations",
+          "color": "#60A5FA"
+        }
+      ]
+    },
+    {
+      "page": "Financial Intelligence",
+      "visual_id": "8461116a196ef8057b3f",
+      "visual_type": "clusteredBarChart",
+      "series": [
+        {
+          "measure": "Simulated Expenses",
+          "color": "#FB923C"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "ADMIN_EXPENSE",
+          "color": "#FBBF24"
+        },
+        {
+          "category": "INVENTORY_LOSS",
+          "color": "#FB7185"
+        },
+        {
+          "category": "MARKETING_EXPENSE",
+          "color": "#A78BFA"
+        },
+        {
+          "category": "OTHER_INCOME",
+          "color": "#34D399"
+        },
+        {
+          "category": "PAYMENT_PROCESSING_FEE",
+          "color": "#2DD4BF"
+        },
+        {
+          "category": "SHIPPING_EXPENSE",
+          "color": "#60A5FA"
+        },
+        {
+          "category": "WAREHOUSE_EXPENSE",
+          "color": "#FB923C"
+        }
+      ]
+    },
+    {
+      "page": "Logistics Intelligence",
+      "visual_id": "0bd0747754c182a2e590",
+      "visual_type": "clusteredBarChart",
+      "series": [
+        {
+          "measure": "On Time Delivery Rate",
+          "color": "#2DD4BF"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Logistics Intelligence",
+      "visual_id": "1be779202c555f1980fd",
+      "visual_type": "donutChart",
+      "series": [
+        {
+          "measure": "Completed Shipments",
+          "color": "#60A5FA"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "LATE",
+          "color": "#FB7185"
+        },
+        {
+          "category": "ON_TIME",
+          "color": "#34D399"
+        }
+      ]
+    },
+    {
+      "page": "Logistics Intelligence",
+      "visual_id": "a4c707d12d5e6fc3b756",
+      "visual_type": "clusteredColumnChart",
+      "series": [
+        {
+          "measure": "Total Shipping Cost",
+          "color": "#60A5FA"
+        }
+      ],
+      "category_colors": [
+        {
+          "category": "Air",
+          "color": "#A78BFA"
+        },
+        {
+          "category": "Road",
+          "color": "#60A5FA"
+        },
+        {
+          "category": "Sea",
+          "color": "#2DD4BF"
+        }
+      ]
+    },
+    {
+      "page": "Logistics Intelligence",
+      "visual_id": "f7e626fb390f0df625fe",
+      "visual_type": "lineChart",
+      "series": [
+        {
+          "measure": "Completed Shipments",
+          "color": "#60A5FA"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "visual_id": "297faefeb9c2b10d799d",
+      "visual_type": "clusteredBarChart",
+      "series": [
+        {
+          "measure": "Observed Speedup",
+          "color": "#22D3EE"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "visual_id": "77954e5d12af2a601c8c",
+      "visual_type": "clusteredBarChart",
+      "series": [
+        {
+          "measure": "Gold Median Time",
+          "color": "#A78BFA"
+        }
+      ],
+      "category_colors": []
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "visual_id": "7a4dce200a9639458bff",
+      "visual_type": "clusteredBarChart",
+      "series": [
+        {
+          "measure": "Mart Median Time",
+          "color": "#22D3EE"
+        }
+      ],
+      "category_colors": []
+    }
+  ]
+}

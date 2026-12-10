@@ -1,0 +1,55 @@
+{
+  "report_pages": 7,
+  "model_tables": 16,
+  "model_measures": 47,
+  "visual_definitions": 73,
+  "field_bindings_validated": 105,
+  "overlap_validation": "PASSED",
+  "field_binding_validation": "PASSED",
+  "desktop_rendering_verified": false,
+  "generated_pages": [
+    {
+      "page": "Sales Intelligence",
+      "visuals": 12,
+      "cards": 6,
+      "charts": 4,
+      "slicers": 2
+    },
+    {
+      "page": "Inventory Intelligence",
+      "visuals": 9,
+      "cards": 4,
+      "charts": 4,
+      "slicers": 1
+    },
+    {
+      "page": "Logistics Intelligence",
+      "visuals": 12,
+      "cards": 6,
+      "charts": 4,
+      "slicers": 2
+    },
+    {
+      "page": "Financial Intelligence",
+      "visuals": 10,
+      "cards": 4,
+      "charts": 4,
+      "slicers": 2
+    },
+    {
+      "page": "Procurement Intelligence",
+      "visuals": 12,
+      "cards": 6,
+      "charts": 4,
+      "slicers": 2
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "visuals": 8,
+      "cards": 4,
+      "charts": 3,
+      "tables": 1,
+      "slicers": 0
+    }
+  ]
+}

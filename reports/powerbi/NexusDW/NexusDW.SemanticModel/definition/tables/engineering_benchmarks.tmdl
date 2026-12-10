@@ -1,0 +1,49 @@
+table engineering_benchmarks
+	lineageTag: fb5ba67d-73e9-48f6-886e-9cb14b641107
+
+	measure 'Gold Median Time' = MAX(engineering_benchmarks[gold_median_ms])
+		formatString: 0.000
+		lineageTag: 5c26cab6-2493-4198-8ab0-25e2589e7b9c
+
+	measure 'Mart Median Time' = MAX(engineering_benchmarks[mart_median_ms])
+		formatString: 0.000
+		lineageTag: 13ab11f8-8387-46a2-af40-0b52e10968b3
+
+	measure 'Observed Speedup' = MAX(engineering_benchmarks[speedup_factor])
+		formatString: #,##0.00"x"
+		lineageTag: b6be8a1b-03d4-45fd-831f-d77f8860f69c
+
+	column benchmark
+		dataType: string
+		lineageTag: f4b080bb-63c3-4134-adbe-f547f1698376
+		summarizeBy: none
+		sourceColumn: benchmark
+
+	column gold_median_ms
+		dataType: double
+		lineageTag: 1a339bff-ae93-4540-8dd5-b7e8e52dfc23
+		summarizeBy: none
+		sourceColumn: gold_median_ms
+
+	column mart_median_ms
+		dataType: double
+		lineageTag: 958ca1f3-467b-499b-9ac7-d8a578519f10
+		summarizeBy: none
+		sourceColumn: mart_median_ms
+
+	column speedup_factor
+		dataType: double
+		lineageTag: 5420e90d-9d99-47ae-839b-f952b4dc3393
+		summarizeBy: none
+		sourceColumn: speedup_factor
+
+	partition engineering_benchmarks = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/engineering_benchmarks.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"benchmark", type text}, {"gold_median_ms", type number}, {"mart_median_ms", type number}, {"speedup_factor", type number}}, "en-GB")
+				in
+				    Typed
+

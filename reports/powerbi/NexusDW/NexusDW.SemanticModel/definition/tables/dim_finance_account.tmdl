@@ -1,0 +1,53 @@
+table dim_finance_account
+	lineageTag: d0f157c3-f414-4d0b-bc43-ae9138347ca2
+
+	column finance_account_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: b3f62db5-be41-4a1e-b6e7-192336b2b8f9
+		summarizeBy: none
+		sourceColumn: finance_account_key
+
+	column account_code
+		dataType: string
+		lineageTag: c5cb0edc-6860-4887-a320-04a086b15544
+		summarizeBy: none
+		sourceColumn: account_code
+
+	column transaction_type
+		dataType: string
+		lineageTag: 8487e41d-afb0-4419-ba24-319d2992bb9a
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+	column department
+		dataType: string
+		lineageTag: 82e32f22-360b-4939-a37d-4d0d6adb4c16
+		summarizeBy: none
+		sourceColumn: department
+
+	column account_type
+		dataType: string
+		lineageTag: 91ab4d75-60de-4299-a9bf-4118af0ce767
+		summarizeBy: none
+		sourceColumn: account_type
+
+	column data_origin
+		dataType: string
+		lineageTag: 66f94bc4-6635-4145-94a0-009b1cf48ba6
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition dim_finance_account = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_finance_account.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"finance_account_key", Int64.Type}, {"account_code", type text}, {"transaction_type", type text}, {"department", type text}, {"account_type", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

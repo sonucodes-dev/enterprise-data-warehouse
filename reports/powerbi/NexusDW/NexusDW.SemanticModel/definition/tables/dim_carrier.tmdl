@@ -1,0 +1,59 @@
+table dim_carrier
+	lineageTag: 7fbf8ba1-de60-4f70-88cb-98aa25123730
+
+	column carrier_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 9b77f4c1-7762-44dd-8c79-7defbd1dd841
+		summarizeBy: none
+		sourceColumn: carrier_key
+
+	column carrier_id
+		dataType: string
+		lineageTag: 0aa04d19-e07b-4798-b3ad-11d76042cd40
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+	column carrier_name
+		dataType: string
+		lineageTag: 00a9f149-edb1-48ea-93bd-45074a4f3a99
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+	column service_type
+		dataType: string
+		lineageTag: 1ad7af09-41c0-46bd-a018-ac4795b64208
+		summarizeBy: none
+		sourceColumn: service_type
+
+	column transport_mode
+		dataType: string
+		lineageTag: 67f8e8d5-c790-4b92-a720-7c0055dfe00e
+		summarizeBy: none
+		sourceColumn: transport_mode
+
+	column reliability_score
+		dataType: double
+		lineageTag: 5b3e2db6-4f21-4b60-9e30-c496116f5174
+		summarizeBy: none
+		sourceColumn: reliability_score
+
+	column data_origin
+		dataType: string
+		lineageTag: 503085ea-cd39-41a1-a1e8-2e424a362cb0
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition dim_carrier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/dim_carrier.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"carrier_key", Int64.Type}, {"carrier_id", type text}, {"carrier_name", type text}, {"service_type", type text}, {"transport_mode", type text}, {"reliability_score", type number}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

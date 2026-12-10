@@ -1,0 +1,189 @@
+table fact_retail_sales
+	lineageTag: 3dbcc372-6629-48cb-8a98-f7498403288b
+
+	measure 'Gross Sales' = CALCULATE(SUM(fact_retail_sales[line_amount]), fact_retail_sales[transaction_type] = "SALE")
+		formatString: £#,##0.00
+		lineageTag: 6e64f074-d949-4f2e-a054-31328174e72f
+
+	measure 'Merchandise Cancellations' = CALCULATE(SUM(fact_retail_sales[line_amount]), fact_retail_sales[transaction_type] = "CANCELLATION", fact_retail_sales[product_type] = "MERCHANDISE")
+		formatString: £#,##0.00
+		lineageTag: a156c378-0da9-4d43-a7a4-f2b079b38e33
+
+	measure 'Net Merchandise Sales' = [Gross Sales] + [Merchandise Cancellations]
+		formatString: £#,##0.00
+		lineageTag: 8e4f0179-4c8b-4310-a040-51353c7547e2
+
+	measure 'Net Transaction Value' = SUM(fact_retail_sales[line_amount])
+		formatString: £#,##0.00
+		lineageTag: 3fba8c1d-f81d-4b57-84e4-7c1a23a53b04
+
+	measure 'Sales Orders' = CALCULATE(DISTINCTCOUNT(fact_retail_sales[invoice_no]), fact_retail_sales[transaction_type] = "SALE")
+		formatString: #,##0
+		lineageTag: a2b1b872-2a53-42c0-ac15-f18c0a242e99
+
+	measure 'Known Customers' = CALCULATE(DISTINCTCOUNT(fact_retail_sales[customer_key]), fact_retail_sales[customer_key] <> 0, fact_retail_sales[transaction_type] = "SALE")
+		formatString: #,##0
+		lineageTag: 4f17a306-7c8e-4bde-bf8b-022e9cbd7877
+
+	measure 'Units Sold' = CALCULATE(SUM(fact_retail_sales[quantity]), fact_retail_sales[transaction_type] = "SALE")
+		formatString: #,##0
+		lineageTag: 0f20e4c0-770e-40be-bab8-8daf6faac481
+
+	measure 'Average Order Value' = DIVIDE([Gross Sales], [Sales Orders])
+		formatString: £#,##0.00
+		lineageTag: ee10b779-733e-47da-aa21-f76c71b125d0
+
+	measure 'Cancellation Value Rate' = DIVIDE(ABS([Merchandise Cancellations]), [Gross Sales])
+		formatString: 0.00%
+		lineageTag: 4993b684-2301-4aaf-ab98-8591d25f2bbe
+
+	measure 'Previous Month Sales' = CALCULATE([Gross Sales], DATEADD(dim_date[full_date], -1, MONTH))
+		formatString: £#,##0.00
+		lineageTag: 42bc304f-063f-4399-aa3d-8995c7199b9d
+
+	measure 'Monthly Sales Growth' = DIVIDE([Gross Sales] - [Previous Month Sales], [Previous Month Sales])
+		formatString: 0.00%
+		lineageTag: c74f4b71-e684-4ff5-8bcd-fb2ad9a8ba31
+
+	column sales_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: af467c32-b7ea-4471-8890-4e8e579899bf
+		summarizeBy: sum
+		sourceColumn: sales_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_raw_id
+		dataType: int64
+		isHidden
+		lineageTag: ef28048c-7b4a-4bf3-956d-a1087b1f9668
+		summarizeBy: sum
+		sourceColumn: source_raw_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: f1289c82-7b61-4b6a-950d-d4032d8b8dd1
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		lineageTag: 51bfb994-60cd-404f-96b4-565d9c1b9072
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column customer_key
+		dataType: int64
+		isHidden
+		lineageTag: 6f1f676f-58c1-4ef6-a182-c92f7777aab6
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column country_key
+		dataType: int64
+		isHidden
+		lineageTag: 8eba06f1-3224-4919-a852-b72c03deafd6
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column invoice_no
+		dataType: string
+		lineageTag: 8bbb9eba-29c3-4aff-96c8-d5a2e52d515f
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+	column invoice_timestamp
+		dataType: dateTime
+		lineageTag: d96e87ca-69e8-4aae-94e9-b14f3027c922
+		summarizeBy: none
+		sourceColumn: invoice_timestamp
+
+		variation Variation
+			isDefault
+			relationship: ec0f357e-de14-4dfa-8887-b9a5e86af69e
+			defaultHierarchy: LocalDateTable_e4a088ec-0a1f-414f-9615-890063a177a1.'Date Hierarchy'
+
+	column quantity
+		dataType: int64
+		lineageTag: a6a2c176-4df2-4b61-a610-f4fbed6a1a8b
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: a79661be-40a0-4dee-ada2-dbbd69d6e202
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_amount
+		dataType: double
+		lineageTag: 3e1d8844-8757-4a4f-bb07-27dcb3188306
+		summarizeBy: sum
+		sourceColumn: line_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: e024d830-8464-40f2-8cc6-fcf6c21bbd8a
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+	column product_type
+		dataType: string
+		lineageTag: c13b62cd-e277-406a-8941-4ab4a8e966b6
+		summarizeBy: none
+		sourceColumn: product_type
+
+	column is_cancellation
+		dataType: boolean
+		lineageTag: b381a470-5e98-4530-9773-ec5b284c0ef5
+		summarizeBy: none
+		sourceColumn: is_cancellation
+
+	column is_customer_missing
+		dataType: boolean
+		lineageTag: 00fb0680-93f9-4ea8-9161-2fceb6021652
+		summarizeBy: none
+		sourceColumn: is_customer_missing
+
+	column is_description_missing
+		dataType: boolean
+		lineageTag: ca7cd50b-345a-4bf0-8fa8-28f7a6ef464f
+		summarizeBy: none
+		sourceColumn: is_description_missing
+
+	column currency
+		dataType: string
+		lineageTag: e6e32f90-abd2-42dd-a5ad-c007564f87b2
+		summarizeBy: none
+		sourceColumn: currency
+
+	column data_origin
+		dataType: string
+		lineageTag: 3c05b16f-1573-45f6-b83d-4777dc821c84
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition fact_retail_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_retail_sales.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"sales_key", Int64.Type}, {"source_raw_id", Int64.Type}, {"date_key", Int64.Type}, {"product_key", Int64.Type}, {"customer_key", Int64.Type}, {"country_key", Int64.Type}, {"invoice_no", type text}, {"invoice_timestamp", type datetime}, {"quantity", Int64.Type}, {"unit_price", type number}, {"line_amount", type number}, {"transaction_type", type text}, {"product_type", type text}, {"is_cancellation", type logical}, {"is_customer_missing", type logical}, {"is_description_missing", type logical}, {"currency", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

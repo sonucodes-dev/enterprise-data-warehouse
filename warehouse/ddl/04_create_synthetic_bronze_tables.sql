@@ -1,0 +1,220 @@
+BEGIN;
+
+CREATE TABLE IF NOT EXISTS "bronze"."raw_inventory" (
+    raw_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "movement_id" TEXT,
+    "stock_code" TEXT,
+    "warehouse_id" TEXT,
+    "movement_date" TEXT,
+    "movement_type" TEXT,
+    "quantity_change" TEXT,
+    "unit_cost" TEXT,
+    "currency" TEXT,
+    data_origin TEXT NOT NULL DEFAULT 'synthetic',
+    source_file TEXT NOT NULL,
+    source_row_number BIGINT NOT NULL,
+    source_checksum TEXT NOT NULL,
+    batch_id UUID NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (source_checksum, source_row_number),
+    CHECK (data_origin = 'synthetic')
+);
+
+CREATE TABLE IF NOT EXISTS "bronze"."raw_shipments" (
+    raw_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "event_id" TEXT,
+    "shipment_id" TEXT,
+    "invoice_no" TEXT,
+    "customer_id" TEXT,
+    "warehouse_id" TEXT,
+    "carrier_id" TEXT,
+    "destination_country" TEXT,
+    "event_sequence" TEXT,
+    "event_type" TEXT,
+    "event_timestamp" TEXT,
+    "total_units" TEXT,
+    "package_count" TEXT,
+    "weight_per_package_kg" TEXT,
+    "total_weight_kg" TEXT,
+    "shipping_cost_gbp" TEXT,
+    "promised_delivery_at" TEXT,
+    "delivery_duration_hours" TEXT,
+    "delay_hours" TEXT,
+    "is_on_time" TEXT,
+    "sla_status" TEXT,
+    "currency" TEXT,
+    data_origin TEXT NOT NULL DEFAULT 'synthetic',
+    source_file TEXT NOT NULL,
+    source_row_number BIGINT NOT NULL,
+    source_checksum TEXT NOT NULL,
+    batch_id UUID NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (source_checksum, source_row_number),
+    CHECK (data_origin = 'synthetic')
+);
+
+CREATE TABLE IF NOT EXISTS "bronze"."raw_finance" (
+    raw_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "transaction_id" TEXT,
+    "transaction_date" TEXT,
+    "transaction_type" TEXT,
+    "account_code" TEXT,
+    "department" TEXT,
+    "account_type" TEXT,
+    "warehouse_id" TEXT,
+    "reference_type" TEXT,
+    "reference_id" TEXT,
+    "amount" TEXT,
+    "signed_amount" TEXT,
+    "currency" TEXT,
+    data_origin TEXT NOT NULL DEFAULT 'synthetic',
+    source_file TEXT NOT NULL,
+    source_row_number BIGINT NOT NULL,
+    source_checksum TEXT NOT NULL,
+    batch_id UUID NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (source_checksum, source_row_number),
+    CHECK (data_origin = 'synthetic')
+);
+
+CREATE TABLE IF NOT EXISTS "bronze"."raw_procurement" (
+    raw_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "purchase_order_id" TEXT,
+    "stock_code" TEXT,
+    "supplier_id" TEXT,
+    "warehouse_id" TEXT,
+    "supplier_rank" TEXT,
+    "order_status" TEXT,
+    "order_date" TEXT,
+    "expected_delivery_date" TEXT,
+    "actual_delivery_date" TEXT,
+    "expected_lead_time_days" TEXT,
+    "actual_lead_time_days" TEXT,
+    "delay_days" TEXT,
+    "is_on_time" TEXT,
+    "ordered_quantity" TEXT,
+    "received_quantity" TEXT,
+    "rejected_quantity" TEXT,
+    "accepted_quantity" TEXT,
+    "outstanding_quantity" TEXT,
+    "rejection_rate" TEXT,
+    "fulfillment_rate" TEXT,
+    "unit_cost" TEXT,
+    "ordered_value" TEXT,
+    "received_value" TEXT,
+    "rejected_value" TEXT,
+    "accepted_value" TEXT,
+    "outstanding_value" TEXT,
+    "currency" TEXT,
+    "payment_terms_days" TEXT,
+    data_origin TEXT NOT NULL DEFAULT 'synthetic',
+    source_file TEXT NOT NULL,
+    source_row_number BIGINT NOT NULL,
+    source_checksum TEXT NOT NULL,
+    batch_id UUID NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (source_checksum, source_row_number),
+    CHECK (data_origin = 'synthetic')
+);
+
+CREATE TABLE IF NOT EXISTS "bronze"."raw_opening_inventory" (
+    raw_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "warehouse_id" TEXT,
+    "stock_code" TEXT,
+    "opening_quantity" TEXT,
+    "snapshot_date" TEXT,
+    data_origin TEXT NOT NULL DEFAULT 'synthetic',
+    source_file TEXT NOT NULL,
+    source_row_number BIGINT NOT NULL,
+    source_checksum TEXT NOT NULL,
+    batch_id UUID NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (source_checksum, source_row_number),
+    CHECK (data_origin = 'synthetic')
+);
+
+CREATE TABLE IF NOT EXISTS "bronze"."raw_warehouses" (
+    raw_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "warehouse_id" TEXT,
+    "city" TEXT,
+    "region" TEXT,
+    "capacity" TEXT,
+    "country" TEXT,
+    data_origin TEXT NOT NULL DEFAULT 'synthetic',
+    source_file TEXT NOT NULL,
+    source_row_number BIGINT NOT NULL,
+    source_checksum TEXT NOT NULL,
+    batch_id UUID NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (source_checksum, source_row_number),
+    CHECK (data_origin = 'synthetic')
+);
+
+CREATE TABLE IF NOT EXISTS "bronze"."raw_suppliers" (
+    raw_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "supplier_id" TEXT,
+    "supplier_name" TEXT,
+    "country" TEXT,
+    "lead_time_days" TEXT,
+    "reliability_score" TEXT,
+    data_origin TEXT NOT NULL DEFAULT 'synthetic',
+    source_file TEXT NOT NULL,
+    source_row_number BIGINT NOT NULL,
+    source_checksum TEXT NOT NULL,
+    batch_id UUID NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (source_checksum, source_row_number),
+    CHECK (data_origin = 'synthetic')
+);
+
+CREATE TABLE IF NOT EXISTS "bronze"."raw_carriers" (
+    raw_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "carrier_id" TEXT,
+    "carrier_name" TEXT,
+    "service_type" TEXT,
+    "transport_mode" TEXT,
+    "reliability_score" TEXT,
+    data_origin TEXT NOT NULL DEFAULT 'synthetic',
+    source_file TEXT NOT NULL,
+    source_row_number BIGINT NOT NULL,
+    source_checksum TEXT NOT NULL,
+    batch_id UUID NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (source_checksum, source_row_number),
+    CHECK (data_origin = 'synthetic')
+);
+
+CREATE TABLE IF NOT EXISTS "bronze"."raw_finance_accounts" (
+    raw_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "transaction_type" TEXT,
+    "account_code" TEXT,
+    "department" TEXT,
+    "account_type" TEXT,
+    data_origin TEXT NOT NULL DEFAULT 'synthetic',
+    source_file TEXT NOT NULL,
+    source_row_number BIGINT NOT NULL,
+    source_checksum TEXT NOT NULL,
+    batch_id UUID NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (source_checksum, source_row_number),
+    CHECK (data_origin = 'synthetic')
+);
+
+CREATE TABLE IF NOT EXISTS "bronze"."raw_product_suppliers" (
+    raw_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    "stock_code" TEXT,
+    "supplier_id" TEXT,
+    "supplier_rank" TEXT,
+    "is_primary_supplier" TEXT,
+    "lead_time_days" TEXT,
+    data_origin TEXT NOT NULL DEFAULT 'synthetic',
+    source_file TEXT NOT NULL,
+    source_row_number BIGINT NOT NULL,
+    source_checksum TEXT NOT NULL,
+    batch_id UUID NOT NULL,
+    ingested_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (source_checksum, source_row_number),
+    CHECK (data_origin = 'synthetic')
+);
+
+COMMIT;

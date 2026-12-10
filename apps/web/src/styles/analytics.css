@@ -1,0 +1,298 @@
+.bi-filters {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+  padding: 15px 0;
+  font-size: 12px;
+}
+
+.bi-filter-label {
+  color: var(--text-secondary);
+  margin-right: auto;
+  font-weight: 500;
+}
+
+.bi-filters label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-secondary);
+}
+
+.bi-filters select,
+.bi-control {
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-height: 35px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.bi-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 180ms;
+}
+
+.bi-control:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.bi-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.bi-metric-grid .metric-card {
+  min-width: 0;
+}
+
+.bi-metric-grid .metric-value {
+  font-size: clamp(23px, 2.5vw, 33px);
+  overflow-wrap: anywhere;
+}
+
+.bi-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bi-chart-grid .analysis-panel {
+  padding: 23px;
+}
+
+.bi-chart {
+  height: 300px;
+}
+
+.bi-chart-empty {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.bi-donut {
+  position: relative;
+  height: 210px;
+}
+
+.bi-donut-center {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.bi-donut-center strong {
+  font-size: 27px;
+  font-weight: 550;
+  letter-spacing: -.045em;
+}
+
+.bi-donut-center small {
+  color: var(--text-muted);
+}
+
+.bi-donut-legend {
+  display: grid;
+  gap: 10px;
+}
+
+.bi-donut-legend > div {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 11px;
+}
+
+.bi-donut-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+
+.bi-donut-legend span {
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.bi-donut-legend strong {
+  font-weight: 500;
+}
+
+.bi-tables {
+  margin-top: 30px;
+  display: grid;
+  gap: 25px;
+}
+
+.bi-table-panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.bi-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 23px;
+}
+
+.bi-table-header h2 {
+  font-weight: 550;
+  font-size: 15px;
+}
+
+.bi-table-header p {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.bi-table-actions,
+.bi-table-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bi-table-search {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+}
+
+.bi-table-search input {
+  width: 150px;
+  background: transparent;
+  border: 0;
+  color: var(--foreground);
+  outline: none;
+  font-size: 12px;
+}
+
+.bi-table-scroll {
+  overflow-x: auto;
+}
+
+.bi-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 12px;
+  text-align: left;
+}
+
+.bi-table-scroll th {
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 13px 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.bi-table-scroll th button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bi-table-scroll td {
+  padding: 14px 20px;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--border);
+}
+
+.bi-table-scroll tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.bi-table-footer {
+  padding: 15px 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.bi-table-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bi-disclosure {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 28px;
+}
+
+.bi-disclosure svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1250px) {
+  .bi-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bi-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .bi-metric-grid {
+    gap: 10px;
+  }
+
+  .bi-chart-grid .analysis-panel {
+    padding: 15px;
+  }
+
+  .bi-table-header {
+    padding: 16px;
+  }
+
+  .bi-filters {
+    gap: 12px;
+  }
+
+  .bi-filter-label {
+    width: 100%;
+  }
+
+  .bi-chart {
+    height: 270px;
+  }
+
+  .bi-table-search input {
+    width: 115px;
+  }
+}

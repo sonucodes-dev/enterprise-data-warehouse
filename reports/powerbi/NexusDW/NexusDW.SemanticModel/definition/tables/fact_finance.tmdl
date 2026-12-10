@@ -1,0 +1,113 @@
+table fact_finance
+	lineageTag: 2856f98f-40ef-46bd-a758-bf9744294202
+
+	measure 'Simulated Expenses' = CALCULATE(SUM(fact_finance[amount]), dim_finance_account[account_type] = "EXPENSE")
+		formatString: £#,##0.00
+		lineageTag: 39974e48-1362-48e6-8d69-91f35e6bad87
+
+	measure 'Simulated Other Income' = CALCULATE(SUM(fact_finance[amount]), dim_finance_account[account_type] = "INCOME")
+		formatString: £#,##0.00
+		lineageTag: d85b20f5-3d7a-4928-a1af-e079a23a23fd
+
+	measure 'Net Ledger Amount' = SUM(fact_finance[signed_amount])
+		formatString: £#,##0.00
+		lineageTag: 55a70506-d1ae-48cd-8a42-1d7ab6a02d3b
+
+	measure 'Financial Transactions' = COUNTROWS(fact_finance)
+		formatString: #,##0
+		lineageTag: 844b03e9-4198-44b9-9498-9c2c61af4102
+
+	measure 'Average Expense' = CALCULATE(AVERAGE(fact_finance[amount]), dim_finance_account[account_type] = "EXPENSE")
+		formatString: £#,##0.00
+		lineageTag: 88fc00f8-ad7d-4229-9985-a251fae11c20
+
+	column finance_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 68b1e8af-865f-456c-a643-36b5700ceece
+		summarizeBy: none
+		sourceColumn: finance_key
+
+	column source_raw_id
+		dataType: int64
+		isHidden
+		lineageTag: cbe3e23c-aaf3-432c-9aca-0029eb5cddd4
+		summarizeBy: none
+		sourceColumn: source_raw_id
+
+	column transaction_id
+		dataType: string
+		lineageTag: 134dfe83-9b0d-49c0-8222-d46301c03321
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 9c2ef254-615a-43e0-a1ea-58028fc64feb
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column finance_account_key
+		dataType: int64
+		isHidden
+		lineageTag: b1b33e53-fa23-4107-b660-b6e430bf3f47
+		summarizeBy: none
+		sourceColumn: finance_account_key
+
+	column warehouse_key
+		dataType: int64
+		isHidden
+		lineageTag: 82da96fc-1513-4dfa-b729-151e619cfee2
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+	column reference_type
+		dataType: string
+		lineageTag: 37922f13-626c-45ef-a493-2753089203a7
+		summarizeBy: none
+		sourceColumn: reference_type
+
+	column reference_id
+		dataType: string
+		lineageTag: 9df24814-a5aa-44a6-8011-2b253c1be142
+		summarizeBy: none
+		sourceColumn: reference_id
+
+	column amount
+		dataType: double
+		lineageTag: ddfe7afc-3791-4bc9-a4e4-a20c8a6d6b13
+		summarizeBy: none
+		sourceColumn: amount
+
+	column signed_amount
+		dataType: double
+		lineageTag: 3cb276aa-571d-44d5-b214-50611acf8833
+		summarizeBy: none
+		sourceColumn: signed_amount
+
+	column currency
+		dataType: string
+		lineageTag: 4ffbf7c8-87e2-4d96-bba3-0df475987cdf
+		summarizeBy: none
+		sourceColumn: currency
+
+	column data_origin
+		dataType: string
+		lineageTag: 8386be43-1136-4bbc-a442-c817003bd652
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition fact_finance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_finance.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"finance_key", Int64.Type}, {"source_raw_id", Int64.Type}, {"transaction_id", type text}, {"date_key", Int64.Type}, {"finance_account_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"reference_type", type text}, {"reference_id", type text}, {"amount", type number}, {"signed_amount", type number}, {"currency", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

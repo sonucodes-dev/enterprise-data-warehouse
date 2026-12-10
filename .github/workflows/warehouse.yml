@@ -1,0 +1,103 @@
+name: NexusDW Warehouse Rebuild
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexusdw-warehouse-rebuild
+  cancel-in-progress: false
+
+jobs:
+  warehouse:
+    name: Rebuild and validate warehouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: nexus_ci
+          POSTGRES_PASSWORD: nexus_ci_ephemeral
+          POSTGRES_DB: nexus_dw_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nexus_ci -d nexus_dw_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5432'
+      DB_NAME: nexus_dw_ci
+      DB_USER: nexus_ci
+      DB_PASSWORD: nexus_ci_ephemeral
+      DBT_ENV_SECRET_PASSWORD: nexus_ci_ephemeral
+      DBT_ENGINE_MANAGE_STATE: 'false'
+      PYTHONUNBUFFERED: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Restore Python dependencies
+        run: |
+          python -m pip install -r requirements-lock.txt
+          python -m pip check
+
+      - name: Prepare generated directories
+        run: |
+          mkdir -p data/raw/real
+          mkdir -p data/raw/synthetic
+          mkdir -p data/processed
+          mkdir -p data/quarantine
+          mkdir -p data/exports
+          mkdir -p reports/data_quality
+          mkdir -p reports/advanced_analytics
+          mkdir -p docs/benchmarks
+          mkdir -p logs
+
+      - name: Validate warehouse rebuild plan
+        run: python -m src.pipelines.rebuild_warehouse
+
+      - name: Rebuild temporary warehouse
+        run: python -m src.pipelines.rebuild_warehouse --execute
+
+      - name: Validate public analytical exports
+        run: python -m src.validation.sanitize_public_exports
+
+      - name: Upload validated public data
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexusdw-public-data
+          path: apps/web/public/data/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6
+
+      - name: Upload rebuild summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexusdw-rebuild-summary
+          path: reports/automation_rebuild.json
+          if-no-files-found: error
+          retention-days: 7

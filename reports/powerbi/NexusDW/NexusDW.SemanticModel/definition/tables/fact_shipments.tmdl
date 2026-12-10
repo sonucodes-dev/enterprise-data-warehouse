@@ -1,0 +1,227 @@
+table fact_shipments
+	lineageTag: 00f80866-0a86-4428-bf22-f48124ad58ef
+
+	measure 'Completed Shipments' = COUNTROWS(fact_shipments)
+		formatString: #,##0
+		lineageTag: ba50e314-2056-497d-a830-264edf32f23a
+
+	measure 'On Time Shipments' = CALCULATE([Completed Shipments], fact_shipments[is_on_time] = TRUE())
+		formatString: #,##0
+		lineageTag: c5111125-e675-4be0-bed3-cc2ec9aeadd1
+
+	measure 'Late Shipments' = [Completed Shipments] - [On Time Shipments]
+		formatString: #,##0
+		lineageTag: 613b727c-6f10-45d0-aa27-bd83d36e1343
+
+	measure 'On Time Delivery Rate' = DIVIDE([On Time Shipments], [Completed Shipments])
+		formatString: 0.00%
+		lineageTag: 25e9f8c6-ffb8-43e6-bd27-af72bc841a2d
+
+	measure 'Total Shipping Cost' = SUM(fact_shipments[shipping_cost_gbp])
+		formatString: £#,##0.00
+		lineageTag: 66e771db-5b11-4b2b-b99a-570ec70c5233
+
+	measure 'Average Shipping Cost' = DIVIDE([Total Shipping Cost], [Completed Shipments])
+		formatString: £#,##0.00
+		lineageTag: c96cca76-46a7-44e2-8ef2-6e6b1c0f0bc3
+
+	measure 'Average Delivery Hours' = AVERAGE(fact_shipments[delivery_duration_hours])
+		formatString: #,##0.00
+		lineageTag: 45c57ea8-cd7c-4309-b8a3-6f77ed9f124b
+
+	measure 'Shipped Units' = SUM(fact_shipments[total_units])
+		formatString: #,##0
+		lineageTag: bf413152-b24a-4a94-9cd5-49211844252e
+
+	column shipment_key
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 5f6223c5-fe9e-45e8-a0ab-b982bbfdc3f7
+		summarizeBy: sum
+		sourceColumn: shipment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_raw_id
+		dataType: int64
+		isHidden
+		lineageTag: 562e0b40-22ce-4e19-8168-c68f09abb3f7
+		summarizeBy: sum
+		sourceColumn: source_raw_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_id
+		dataType: string
+		lineageTag: 3588b3bc-8a2d-41f0-b00d-f4beb42f5a24
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+	column invoice_no
+		dataType: string
+		lineageTag: f6c62933-9248-47d5-ad58-ded3eb2cc44a
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+	column created_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 244c4a2e-bb20-4536-ae58-64dd5c859af9
+		summarizeBy: sum
+		sourceColumn: created_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_date_key
+		dataType: int64
+		isHidden
+		lineageTag: a05e4a8b-7e6e-4599-a2f7-064074633217
+		summarizeBy: none
+		sourceColumn: delivered_date_key
+
+	column customer_key
+		dataType: int64
+		isHidden
+		lineageTag: 43f172b5-ff97-4614-910f-2c3052acad0a
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column warehouse_key
+		dataType: int64
+		isHidden
+		lineageTag: bed9b93d-543e-4602-9208-3d58673fae48
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+	column carrier_key
+		dataType: int64
+		isHidden
+		lineageTag: 801d4d50-2681-4b36-93b4-b1d87d9c879a
+		summarizeBy: none
+		sourceColumn: carrier_key
+
+	column country_key
+		dataType: int64
+		isHidden
+		lineageTag: 4ec140ec-a4b7-45f2-8855-613147c0a1f0
+		summarizeBy: none
+		sourceColumn: country_key
+
+	column created_at
+		dataType: dateTime
+		lineageTag: abd7b354-b6a2-466e-a851-53194993d3ee
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 7ae5c21b-d655-497e-8d00-2ff1fd4fc92c
+			defaultHierarchy: LocalDateTable_c6f928b6-70d1-4838-b280-008bb2b06c4b.'Date Hierarchy'
+
+	column delivered_at
+		dataType: dateTime
+		lineageTag: 47af6ee4-7395-4bcb-aa5c-1822ce8166a5
+		summarizeBy: none
+		sourceColumn: delivered_at
+
+		variation Variation
+			isDefault
+			relationship: ba82da19-c142-40aa-bcaa-68d25e8ec85f
+			defaultHierarchy: LocalDateTable_3969f5de-254d-46d8-9d62-2f174d4ceb12.'Date Hierarchy'
+
+	column promised_delivery_at
+		dataType: dateTime
+		lineageTag: cf970f62-2dc0-461b-8f9b-cab5154031b8
+		summarizeBy: none
+		sourceColumn: promised_delivery_at
+
+		variation Variation
+			isDefault
+			relationship: f49d60a0-7794-4aae-80a5-aebce0d2dd05
+			defaultHierarchy: LocalDateTable_4338ad01-05fc-4c49-8355-517042e38fbb.'Date Hierarchy'
+
+	column total_units
+		dataType: int64
+		lineageTag: 276d44ca-8eb4-4d93-8dde-b0b5b463707e
+		summarizeBy: sum
+		sourceColumn: total_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column package_count
+		dataType: int64
+		lineageTag: ddfb3a8b-aab9-42c8-81bd-3826d92b9764
+		summarizeBy: sum
+		sourceColumn: package_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_weight_kg
+		dataType: double
+		lineageTag: a6701914-443b-4350-b8cb-4709822890ad
+		summarizeBy: sum
+		sourceColumn: total_weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_cost_gbp
+		dataType: double
+		lineageTag: d2772e29-7f43-4e5d-9d24-7b3c98abd710
+		summarizeBy: sum
+		sourceColumn: shipping_cost_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_duration_hours
+		dataType: double
+		lineageTag: 9b33773c-a13e-4714-aaae-a9d84750fe73
+		summarizeBy: sum
+		sourceColumn: delivery_duration_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_hours
+		dataType: double
+		lineageTag: cd638e81-3ef7-47cb-a421-8717898b7977
+		summarizeBy: sum
+		sourceColumn: delay_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_on_time
+		dataType: boolean
+		lineageTag: 89fc8305-d390-49bb-9395-f848f588245c
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+	column sla_status
+		dataType: string
+		lineageTag: 63a52aa2-b79a-45f2-956c-066b77f3fa84
+		summarizeBy: none
+		sourceColumn: sla_status
+
+	column currency
+		dataType: string
+		lineageTag: eadb8c63-cc67-4bc9-acb2-c0f3150cca2d
+		summarizeBy: none
+		sourceColumn: currency
+
+	column data_origin
+		dataType: string
+		lineageTag: 42e86263-340a-47dc-9031-d06c3c59ed69
+		summarizeBy: none
+		sourceColumn: data_origin
+
+	partition fact_shipments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data/fact_shipments.csv"),
+				        [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers, {{"shipment_key", Int64.Type}, {"source_raw_id", Int64.Type}, {"shipment_id", type text}, {"invoice_no", type text}, {"created_date_key", Int64.Type}, {"delivered_date_key", Int64.Type}, {"customer_key", Int64.Type}, {"warehouse_key", Int64.Type}, {"carrier_key", Int64.Type}, {"country_key", Int64.Type}, {"created_at", type datetime}, {"delivered_at", type datetime}, {"promised_delivery_at", type datetime}, {"total_units", Int64.Type}, {"package_count", Int64.Type}, {"total_weight_kg", type number}, {"shipping_cost_gbp", type number}, {"delivery_duration_hours", type number}, {"delay_hours", type number}, {"is_on_time", type logical}, {"sla_status", type text}, {"currency", type text}, {"data_origin", type text}}, "en-GB")
+				in
+				    Typed
+

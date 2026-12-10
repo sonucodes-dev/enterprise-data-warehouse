@@ -1,0 +1,143 @@
+relationship f515dfbf-cbdd-5fbe-a2b8-90790512a7c2
+	fromColumn: fact_retail_sales.date_key
+	toColumn: dim_date.date_key
+
+relationship e36b28dd-04e0-58bc-ac24-3655fba1117f
+	fromColumn: fact_retail_sales.product_key
+	toColumn: dim_product.product_key
+
+relationship a15344a4-73c2-5460-8eb0-097570a2f7fc
+	fromColumn: fact_retail_sales.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship ecf9b43a-0615-5533-b0d3-2b2d6e69dc08
+	fromColumn: fact_retail_sales.country_key
+	toColumn: dim_country.country_key
+
+relationship 306e7898-d04c-57a8-b43f-b6b116555725
+	fromColumn: fact_inventory_movements.date_key
+	toColumn: dim_date.date_key
+
+relationship 98779994-cbab-570e-b91c-1fc53bad6891
+	fromColumn: fact_inventory_movements.product_key
+	toColumn: dim_product.product_key
+
+relationship f7ac59ce-8101-527c-a09c-81b1b031ff2a
+	fromColumn: fact_inventory_movements.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship 9302c542-ddf0-5cd9-8ba8-f5c146902406
+	fromColumn: fact_shipments.delivered_date_key
+	toColumn: dim_date.date_key
+
+relationship c82aebb9-3642-519b-a87e-98a8b2062c8c
+	fromColumn: fact_shipments.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship 05698417-0dee-5981-a3be-b939e1987ef1
+	fromColumn: fact_shipments.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship 80c9faa4-6fe2-5a7d-ad62-8ef0ea85d666
+	fromColumn: fact_shipments.carrier_key
+	toColumn: dim_carrier.carrier_key
+
+relationship 9d8984a1-f3f1-5191-92e5-885856496b3a
+	fromColumn: fact_shipments.country_key
+	toColumn: dim_country.country_key
+
+relationship c3e5121b-7066-5eda-9b51-316ca972e8e5
+	fromColumn: fact_finance.date_key
+	toColumn: dim_date.date_key
+
+relationship 9893a010-c5e2-59dc-9630-3201fc17ae45
+	fromColumn: fact_finance.finance_account_key
+	toColumn: dim_finance_account.finance_account_key
+
+relationship 880594cc-162c-5b97-a3af-408b1080ee84
+	fromColumn: fact_finance.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship 0e5a5a6a-a981-5fb3-bf05-9af968f4755a
+	fromColumn: fact_procurement.order_date_key
+	toColumn: dim_date.date_key
+
+relationship cc217604-0b3d-5148-80f8-5354593960f9
+	fromColumn: fact_procurement.product_key
+	toColumn: dim_product.product_key
+
+relationship fe851f83-6a95-55a7-ab51-92488b0b06e4
+	fromColumn: fact_procurement.supplier_key
+	toColumn: dim_supplier.supplier_key
+
+relationship ce177946-2934-5ec3-ae99-cbb0b94a8673
+	fromColumn: fact_procurement.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship cd2b585b-b550-527f-b4b3-cadd63f4d115
+	fromColumn: fact_opening_inventory.date_key
+	toColumn: dim_date.date_key
+
+relationship d7522e00-dfaf-5072-9fb1-e576ad1253c1
+	fromColumn: fact_opening_inventory.product_key
+	toColumn: dim_product.product_key
+
+relationship 634def98-e1e0-525c-82ba-8f7562328855
+	fromColumn: fact_opening_inventory.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship f4730f16-c319-57ef-835f-417294013fb2
+	isActive: false
+	fromColumn: fact_shipments.created_date_key
+	toColumn: dim_date.date_key
+
+relationship fc5db65a-bb31-503c-b3db-152dc2f26e17
+	isActive: false
+	fromColumn: fact_procurement.expected_date_key
+	toColumn: dim_date.date_key
+
+relationship 2e8d5629-c7a9-5fde-8399-07ee11c2cd2b
+	isActive: false
+	fromColumn: fact_procurement.actual_date_key
+	toColumn: dim_date.date_key
+
+relationship d99ab840-57dc-460e-b63a-b73c18110f6b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_product.first_seen_date
+	toColumn: LocalDateTable_45b47263-1843-44dc-b566-556397d5a591.Date
+
+relationship f5fd4c9f-a57b-4c38-ba0b-100a20be7f08
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_product.last_seen_date
+	toColumn: LocalDateTable_950e085f-1a0e-4792-86b2-56ed4a6abe4e.Date
+
+relationship dd0b3716-6276-45f9-bbee-3b068df4c5ae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.first_seen_date
+	toColumn: LocalDateTable_ec5f79eb-03e3-42d4-9fe7-153506118bfe.Date
+
+relationship 717ab8e6-9195-4e93-a9e9-b38266318ddd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.last_seen_date
+	toColumn: LocalDateTable_b976ee52-54ae-4b41-b80b-c3e6e92dd851.Date
+
+relationship ec0f357e-de14-4dfa-8887-b9a5e86af69e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_retail_sales.invoice_timestamp
+	toColumn: LocalDateTable_e4a088ec-0a1f-414f-9615-890063a177a1.Date
+
+relationship 7ae5c21b-d655-497e-8d00-2ff1fd4fc92c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_shipments.created_at
+	toColumn: LocalDateTable_c6f928b6-70d1-4838-b280-008bb2b06c4b.Date
+
+relationship ba82da19-c142-40aa-bcaa-68d25e8ec85f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_shipments.delivered_at
+	toColumn: LocalDateTable_3969f5de-254d-46d8-9d62-2f174d4ceb12.Date
+
+relationship f49d60a0-7794-4aae-80a5-aebce0d2dd05
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_shipments.promised_delivery_at
+	toColumn: LocalDateTable_4338ad01-05fc-4c49-8355-517042e38fbb.Date
+

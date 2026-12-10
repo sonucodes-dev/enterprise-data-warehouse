@@ -1,0 +1,1 @@
+"D:/Projects/enterprise-data-warehouse/reports/powerbi/semantic_model/data"

@@ -1,0 +1,23 @@
+﻿simulation:
+  seed: 42
+  data_origin: synthetic
+  currency: GBP
+  date_start: "2009-12-01"
+  date_end: "2011-12-09"
+
+datasets:
+  inventory:
+    records: 200000
+    output: data/raw/synthetic/inventory.csv
+
+  shipments:
+    records: 150000
+    output: data/raw/synthetic/shipments.csv
+
+  finance:
+    records: 100000
+    output: data/raw/synthetic/finance.csv
+
+  procurement:
+    records: 50000
+    output: data/raw/synthetic/procurement.csv

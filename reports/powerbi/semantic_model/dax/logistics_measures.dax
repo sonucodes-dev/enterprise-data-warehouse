@@ -1,0 +1,26 @@
+// NexusDW Logistics measures
+// Create each measure individually in Power BI
+
+Completed Shipments =
+COUNTROWS(fact_shipments)
+
+On Time Shipments =
+CALCULATE([Completed Shipments], fact_shipments[is_on_time] = TRUE())
+
+Late Shipments =
+[Completed Shipments] - [On Time Shipments]
+
+On Time Delivery Rate =
+DIVIDE([On Time Shipments], [Completed Shipments])
+
+Total Shipping Cost =
+SUM(fact_shipments[shipping_cost_gbp])
+
+Average Shipping Cost =
+DIVIDE([Total Shipping Cost], [Completed Shipments])
+
+Average Delivery Hours =
+AVERAGE(fact_shipments[delivery_duration_hours])
+
+Shipped Units =
+SUM(fact_shipments[total_units])

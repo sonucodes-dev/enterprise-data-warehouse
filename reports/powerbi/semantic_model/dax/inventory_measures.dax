@@ -1,0 +1,23 @@
+// NexusDW Inventory measures
+// Create each measure individually in Power BI
+
+Opening Units =
+SUM(fact_opening_inventory[opening_quantity])
+
+Inventory Net Movement =
+SUM(fact_inventory_movements[quantity_change])
+
+Closing Units Full Period =
+CALCULATE([Opening Units] + [Inventory Net Movement], REMOVEFILTERS(dim_date))
+
+Warehouse Capacity =
+SUM(dim_warehouse[capacity])
+
+Capacity Utilization =
+DIVIDE([Closing Units Full Period], [Warehouse Capacity])
+
+Inventory Movements =
+COUNTROWS(fact_inventory_movements)
+
+Inventory Damage Value =
+CALCULATE(SUMX(fact_inventory_movements, ABS(fact_inventory_movements[quantity_change]) * fact_inventory_movements[unit_cost]), fact_inventory_movements[movement_type] = "DAMAGE")

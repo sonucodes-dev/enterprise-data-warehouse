@@ -1,0 +1,81 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Datasets
+data/raw/
+data/processed/
+data/quarantine/
+data/exports/
+
+# Logs
+logs/
+*.log
+
+# Database backups
+*.dump
+*.backup
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Frontend
+node_modules/
+dist/
+
+# Temporary files
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Power BI local data and caches
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/unappliedChanges.json
+**/.pbi/editorSettings.json
+reports/powerbi/semantic_model/data/
+*.pbix
+
+# Generated data and local application caches
+reports/powerbi/data/
+reports/advanced_analytics/
+**/.pbi/
+*.pbit
+apps/web/public/data/
+.wrangler/
+
+
+# NexusDW deployment safety
+venv/
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+.pgpass
+profiles.yml
+.ruff_cache/
+.coverage
+reports/web_*.json
+
+dbt/.user.yml
+reports/automation_rebuild.json
+data/processed/ci_dbt/
+
+dbt/profiles.yml
+*.bak
+*.zip
+*.xlsx
+*.parquet
+*.sqlite
+*.db

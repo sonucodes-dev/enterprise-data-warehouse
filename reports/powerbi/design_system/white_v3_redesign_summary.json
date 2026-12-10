@@ -1,0 +1,93 @@
+{
+  "project": "NexusDW",
+  "design_version": "3.0.0",
+  "style": "Clean white enterprise dashboard",
+  "generated_at_utc": "2026-12-10T05:07:45.076628+00:00",
+  "pages": 7,
+  "analytical_visuals": 73,
+  "total_visuals": 87,
+  "cards": 36,
+  "charts": 27,
+  "slicers": 9,
+  "tables": 1,
+  "old_decorations_removed": 49,
+  "new_textboxes": 14,
+  "visual_overlaps": 0,
+  "original_field_bindings_preserved": true,
+  "semantic_model_unchanged": true,
+  "schemas_passed": 95,
+  "schema_errors": [],
+  "unavailable_schemas": [
+    {
+      "file": "definition\\pages\\c31b4dbcfc59e52c4f1d\\visuals\\dd72e7a767d1b7eac398\\visual.json",
+      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+      "reason": "Known HTTP 404"
+    },
+    {
+      "file": "definition\\report.json",
+      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+      "reason": "Known HTTP 404"
+    }
+  ],
+  "backup": "D:\\Projects\\enterprise-data-warehouse\\data\\processed\\powerbi_backups\\before_white_v3_20261210_103741",
+  "page_details": [
+    {
+      "page": "Executive Overview",
+      "cards": 6,
+      "slicers": 0,
+      "charts_and_tables": 4,
+      "textboxes": 2,
+      "total_visuals": 12
+    },
+    {
+      "page": "Sales Intelligence",
+      "cards": 6,
+      "slicers": 2,
+      "charts_and_tables": 4,
+      "textboxes": 2,
+      "total_visuals": 14
+    },
+    {
+      "page": "Procurement Intelligence",
+      "cards": 6,
+      "slicers": 2,
+      "charts_and_tables": 4,
+      "textboxes": 2,
+      "total_visuals": 14
+    },
+    {
+      "page": "Inventory Intelligence",
+      "cards": 4,
+      "slicers": 1,
+      "charts_and_tables": 4,
+      "textboxes": 2,
+      "total_visuals": 11
+    },
+    {
+      "page": "Financial Intelligence",
+      "cards": 4,
+      "slicers": 2,
+      "charts_and_tables": 4,
+      "textboxes": 2,
+      "total_visuals": 12
+    },
+    {
+      "page": "Logistics Intelligence",
+      "cards": 6,
+      "slicers": 2,
+      "charts_and_tables": 4,
+      "textboxes": 2,
+      "total_visuals": 14
+    },
+    {
+      "page": "Data Quality and Engineering",
+      "cards": 4,
+      "slicers": 0,
+      "charts_and_tables": 4,
+      "textboxes": 2,
+      "total_visuals": 10
+    }
+  ],
+  "desktop_rendering_verified": false,
+  "status": "READY_FOR_DESKTOP_TEST"
+}

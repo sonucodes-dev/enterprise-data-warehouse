@@ -1,0 +1,97 @@
+:root {
+  --font-ui: "Geist Variable", "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono Variable", monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --duration-fast: 140ms;
+  --duration-normal: 240ms;
+  --duration-slow: 550ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+  --navbar-height: 72px;
+  --content-max-width: 1440px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-secondary: #fafafa;
+  --surface-hover: #f2f2f2;
+  --surface-active: #eaeaea;
+
+  --foreground: #111111;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+
+  --border: #e5e5e5;
+  --border-strong: #cccccc;
+
+  --action-background: #111111;
+  --action-foreground: #ffffff;
+  --action-hover: #303030;
+
+  --focus-ring: #525252;
+  --overlay: rgba(0, 0, 0, 0.35);
+
+  --metric-positive: #15803d;
+  --metric-negative: #b91c1c;
+  --metric-warning: #a16207;
+
+  --chart-primary: #2563eb;
+  --chart-secondary: #0d9488;
+  --chart-tertiary: #7c3aed;
+  --chart-positive: #15803d;
+  --chart-negative: #dc2626;
+  --chart-warning: #ca8a04;
+  --chart-neutral: #737373;
+  --chart-grid: #e5e5e5;
+}
+
+:root[data-theme="dark"],
+:root:not([data-theme]) {
+  color-scheme: dark;
+
+  --background: #090909;
+  --surface: #111111;
+  --surface-secondary: #151515;
+  --surface-hover: #1c1c1c;
+  --surface-active: #262626;
+
+  --foreground: #fafafa;
+  --text-secondary: #a3a3a3;
+  --text-muted: #929292;
+
+  --border: #292929;
+  --border-strong: #404040;
+
+  --action-background: #fafafa;
+  --action-foreground: #090909;
+  --action-hover: #d4d4d4;
+
+  --focus-ring: #a3a3a3;
+  --overlay: rgba(0, 0, 0, 0.65);
+
+  --metric-positive: #4ade80;
+  --metric-negative: #f87171;
+  --metric-warning: #fbbf24;
+
+  --chart-primary: #60a5fa;
+  --chart-secondary: #2dd4bf;
+  --chart-tertiary: #a78bfa;
+  --chart-positive: #4ade80;
+  --chart-negative: #f87171;
+  --chart-warning: #fbbf24;
+  --chart-neutral: #a3a3a3;
+  --chart-grid: #292929;
+}

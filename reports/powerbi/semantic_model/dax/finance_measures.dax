@@ -1,0 +1,17 @@
+// NexusDW Finance measures
+// Create each measure individually in Power BI
+
+Simulated Expenses =
+CALCULATE(SUM(fact_finance[amount]), dim_finance_account[account_type] = "EXPENSE")
+
+Simulated Other Income =
+CALCULATE(SUM(fact_finance[amount]), dim_finance_account[account_type] = "INCOME")
+
+Net Ledger Amount =
+SUM(fact_finance[signed_amount])
+
+Financial Transactions =
+COUNTROWS(fact_finance)
+
+Average Expense =
+CALCULATE(AVERAGE(fact_finance[amount]), dim_finance_account[account_type] = "EXPENSE")

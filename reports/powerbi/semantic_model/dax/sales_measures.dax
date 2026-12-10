@@ -1,0 +1,35 @@
+// NexusDW Sales measures
+// Create each measure individually in Power BI
+
+Gross Sales =
+CALCULATE(SUM(fact_retail_sales[line_amount]), fact_retail_sales[transaction_type] = "SALE")
+
+Merchandise Cancellations =
+CALCULATE(SUM(fact_retail_sales[line_amount]), fact_retail_sales[transaction_type] = "CANCELLATION", fact_retail_sales[product_type] = "MERCHANDISE")
+
+Net Merchandise Sales =
+[Gross Sales] + [Merchandise Cancellations]
+
+Net Transaction Value =
+SUM(fact_retail_sales[line_amount])
+
+Sales Orders =
+CALCULATE(DISTINCTCOUNT(fact_retail_sales[invoice_no]), fact_retail_sales[transaction_type] = "SALE")
+
+Known Customers =
+CALCULATE(DISTINCTCOUNT(fact_retail_sales[customer_key]), fact_retail_sales[customer_key] <> 0, fact_retail_sales[transaction_type] = "SALE")
+
+Units Sold =
+CALCULATE(SUM(fact_retail_sales[quantity]), fact_retail_sales[transaction_type] = "SALE")
+
+Average Order Value =
+DIVIDE([Gross Sales], [Sales Orders])
+
+Cancellation Value Rate =
+DIVIDE(ABS([Merchandise Cancellations]), [Gross Sales])
+
+Previous Month Sales =
+CALCULATE([Gross Sales], DATEADD(dim_date[full_date], -1, MONTH))
+
+Monthly Sales Growth =
+DIVIDE([Gross Sales] - [Previous Month Sales], [Previous Month Sales])
