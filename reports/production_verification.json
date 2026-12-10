@@ -1,0 +1,9 @@
+{
+  "website": "https://nexusdw.pages.dev",
+  "routes_tested": 16,
+  "routes_passed": 16,
+  "analytical_files_verified": 54,
+  "average_http_response_ms": 50.32,
+  "errors": [],
+  "status": "PASSED"
+}
